@@ -1,0 +1,692 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Cat}{\mathrm{Cat}}
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={Frozen percolation on the three-regular tree as a limit of finite graphs},pdfauthor={Yitzchak Shmalo}}
+
+\title[Frozen percolation as a limit of finite graphs]{Frozen percolation on the three-regular tree as a limit of finite graphs}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{December 2026}
+\subjclass[2020]{60K35, 05C80, 60J80, 82C27}
+\keywords{frozen percolation, local weak limit, random regular graphs, forest fire model, nonendogeny}
+
+\raggedbottom
+\begin{document}
+\begin{abstract}
+In Aldous' frozen percolation on the three-regular tree, edges open at independent uniform times and a cluster stops growing when it becomes infinite. R\'ath, Swart and Terpai asked for finite graphs on which the same model, with clusters frozen by rare lightning,
+converges locally to this process. We show that all finite graphs with the three-regular tree as local limit have this property, if the lightning rate $\lambda$ tends to $0$ slowly enough. For random three-regular graphs with $n$ vertices, $\lambda\ge C/\log n$ is sufficient.
+We also treat two processes with the same opening times whose lightning differs only in a proportion $\delta=e^{-(\Lambda+o(1))/\lambda}$. In the limit they agree up to a time $t_*(\Lambda)$, which we compute, and separate after it. For fixed $\delta$ the limit is the pair by which R\'ath, Swart and Terpai showed that the process on the tree is not determined by the opening times.
+For $\Lambda$ above an explicit constant the two limit processes are equal.
+\end{abstract}
+\maketitle
+\markboth{Frozen percolation as a limit of finite graphs}{Frozen percolation as a limit of finite graphs}
+
+\section{Introduction}\label{sec:intro}
+
+Aldous~\cite{Ald00} constructed the following process on the infinite three-regular tree $\T$. Every edge has a uniform random time in $[0,1]$. At this time the edge opens, unless one of its ends already belongs to an infinite open cluster. So clusters
+grow until they are infinite, and then they are \emph{frozen}. R\'ath, Swart and Terpai~\cite{RST21} proved that the process is not a function of the opening times. In Section 1.7 of their paper they propose to approximate it by finite graphs, on which there are no
+infinite clusters. There, clusters are frozen by lightning, which strikes each vertex at a small rate.
+
+\subsection*{The model}
+Let $G$ be a finite graph and $\lambda>0$. The edges carry independent uniform times $U_e\in[0,1]$, and the vertices carry independent exponential times $T_v$ of rate $\lambda$, the \emph{strikes}. At time $0$ all vertices are warm. At time $U_e$ the edge $e$ opens if both its ends are warm, and otherwise it is
+\emph{refused}. At time $T_v$, if $v$ is warm, all vertices of the open cluster of $v$ freeze, and they stay frozen. We observe this \emph{$\lambda$-process} on the time interval $[0,1]$. Let $\tau_v$ be the time at which $v$ freezes, with $\tau_v=\infty$ if this does not happen by time $1$.
+
+The process of Aldous can be described by the refused edges. For $u\in[0,1]$ and $y\in[0,1]\cup\{\infty\}$ let $\chi(u,y)=y$ if $u<y$ and $\chi(u,y)=\infty$ if $y\le u$. Let $\nu$ be the law on $[0,1]\cup\{\infty\}$ with
+\[ \nu((t,\infty])=1\ \ (t\le\tfrac12),\qquad \nu((t,\infty])=\frac1{4t^2}\ \ (\tfrac12\le t\le1). \]
+If $Y_1,Y_2$ have law $\nu$, $U_1,U_2$ are uniform on $[0,1]$ and all are independent, then $\chi(U_1,Y_1)\wedge\chi(U_2,Y_2)$ has law $\nu$~\cite{Ald00}. So there are times $Y_{(v,w)}$ for the oriented edges $(v,w)$ of $\T$ such that
+\begin{equation}\label{eq:rec0}
+ Y_{(v,w)}=\min_x\chi\bigl(U_{wx},Y_{(w,x)}\bigr),
+\end{equation}
+where $x$ runs over the two neighbours of $w$ other than $v$, and such that on the boundary of every finite subtree the outward times are independent with law $\nu$, and independent of the opening times inside and on the boundary edges. The time $Y_{(v,w)}$ is the freezing time of $w$ in the branch behind the edge $vw$.
+The edge $vw$ is refused if $Y_{(v,w)}\le U_{vw}$ or $Y_{(w,v)}\le U_{vw}$. Let $F$ be the set of refused edges, and let $\tau_v=\min_x\chi(U_{vx},Y_{(v,x)})$, over the three neighbours $x$ of $v$, be the freezing time of $v$. By~\cite[Theorem 2 and Section 3.7]{RST21} the pair $(U,F)$ is the process of Aldous.
+
+Let $G_n$ be finite graphs, and let $o_n$ be a uniform random vertex of $G_n$. Let $B_r(G,v)$ be the ball of radius $r$ in $G$ around $v$, $\T_r$ the ball of radius $r$ in $\T$ around a vertex $o$, and
+\[ b_n(r)=\P\bigl(B_r(G_n,o_n)\not\cong\T_r\bigr). \]
+The graphs $G_n$ converge locally to $\T$ if $b_n(r)\to0$ for every $r$. Problem 2 of~\cite{RST21} asks for finite graphs $G_n$ with this local limit such that the $\lambda_n$-process, where $1/|G_n|\ll\lambda_n\ll1$ (we write $a_n\ll b_n$ if $a_n/b_n\to0$), seen from $o_n$, converges locally in law to $(U,F)$. Here and below, local convergence of processes means that the opening times, the refused edges and the freezing times in each ball converge jointly in law. In the notation we only write the first two.
+
+\subsection*{One process}
+We first let $n\to\infty$ at a fixed rate $\lambda$, and then $\lambda\to0$ on the tree.
+
+\begin{theorem}\label{thm:fixedrate}
+For every $\lambda>0$ there is a process $(U,F_\lambda)$ on $\T$, a measurable function of the opening times and the strikes on $\T$, to which the $\lambda$-processes on $G_n$ seen from $o_n$ converge locally in law whenever $G_n$ converges locally to $\T$. There is an absolute constant $C$ such that for $0<\lambda\le1$ and $R>r$
+the two processes can be coupled so that, outside an event of probability at most
+\begin{equation}\label{eq:quant}
+ b_n(R)+\frac{2^re^{C/\lambda}}{R-r},
+\end{equation}
+the balls of radius $R$ are identified and all edges and vertices in the ball of radius $r$ have the same history on $[0,1]$.
+\end{theorem}
+
+So at a fixed lightning rate the history of a vertex is decided by a random finite region around it, and it is the same on all graphs that look like $\T$ on this region.
+
+\begin{theorem}\label{thm:one}
+As $\lambda\to0$, $(U,F_\lambda)$ converges locally in law to the process $(U,F)$ of Aldous.
+\end{theorem}
+
+\begin{corollary}\label{cor:one}
+Let $G_n$ be finite graphs that converge locally to $\T$, and let $R_n\to\infty$ with $b_n(R_n)\to0$. If $\lambda_n\to0$ and $\lambda_n\log R_n\to\infty$, then the $\lambda_n$-process on $G_n$, seen from a uniform vertex, converges locally in law to $(U,F)$. There is an absolute constant $C_0$ such that the following holds. If $G_n$ is a uniform three-regular graph on $n$ vertices, $n$ even, and $\lambda_n\to0$, $\lambda_n\log n\ge C_0$, then the law of the $\lambda_n$-process on $G_n$ given $G_n$ converges in this sense in probability.
+\end{corollary}
+
+A sequence $R_n$ as in the corollary always exists, so every sequence of graphs with local limit $\T$ solves Problem 2 of~\cite{RST21} for suitable rates $\lambda_n$. In the first part of the corollary the condition $\lambda_n\gg1/|G_n|$ holds automatically, since $\lambda_n\log R_n\to\infty$ and $2^{R_n}\le|G_n|$ for large $n$. The corollary does not cover the whole range $1/|G_n|\ll\lambda_n\ll1$, and for general graphs this is not possible.
+
+\begin{proposition}\label{prop:rate}
+There are finite connected three-regular graphs $G_n$ that converge locally to $\T$, and rates with $1/|G_n|\ll\lambda_n\ll1$, such that near a uniform vertex no vertex freezes and no edge is refused in the $\lambda_n$-process, with probability tending to $1$. So these processes do not converge to $(U,F)$.
+\end{proposition}
+
+For random three-regular graphs we do not know what happens at smaller rates; see Section~\ref{sec:open}.
+
+\subsection*{Two processes}
+Let $t_0\in[0,1)$ and $\delta\in(0,1]$, where $\delta$ may depend on $\lambda$. Consider two $\lambda$-processes on the same graph with the same opening times. Up to time $t_0$ they have the same strikes. After time $t_0$ each vertex is struck in both processes at rate $(1-\delta)\lambda$, and in addition in each process separately at rate $\delta\lambda$, all independently. So each process by itself is a $\lambda$-process, and for $\delta=1$ the strikes after time $t_0$ are independent.
+By Theorem~\ref{thm:fixedrate} there is a corresponding pair of processes on $\T$, and we denote it by $(U,F_\lambda,F_\lambda')$.
+
+R\'ath, Swart and Terpai found a law $\nu^*$ of pairs $(Y,Y')$, both with law $\nu$ and not equal almost surely, such that
+\begin{equation}\label{eq:biv}
+ \bigl(\chi(U_1,Y_1)\wedge\chi(U_2,Y_2),\ \chi(U_1,Y_1')\wedge\chi(U_2,Y_2')\bigr)
+\end{equation}
+has law $\nu^*$ if $(Y_1,Y_1')$ and $(Y_2,Y_2')$ have law $\nu^*$ and all pairs and times are independent. By~\cite[Lemma 11, Theorem 12 and Remark 45]{RST21} it is the joint law of the time $Y_{(v,w)}$ for two processes of Aldous with the same opening times which are otherwise conditionally independent. All fixed points of this map whose marginals are $\nu$
+are determined in~\cite{ShmFP}. They form a family $\nu^{(t)}$, $\frac12\le t\le1$, with $\nu^{(1/2)}=\nu^*$. Under $\nu^{(t)}$ the two times are equal if one of them is at most $t$, and after time $t$ they follow a rescaled copy of $\nu^*$ (see Section~\ref{sec:limit}). Let $(U,F^{(t)},F'^{(t)})$ be the pair of processes on $\T$ which is built with $\nu^{(t)}$ in the
+same way as $(U,F)$ is built with $\nu$.
+
+\begin{theorem}\label{thm:two}
+Let $x_0=0.1396\ldots$ be the positive number with
+\begin{equation}\label{eq:x0}
+ \int_0^\infty\frac{s\,e^{-x_0s}}{(1+s)^2}\,ds=1 .
+\end{equation}
+Let $t_0\in[0,1)$ and $t_1=\max(t_0,\frac12)$, let $\delta=\delta_\lambda\in(0,1]$ satisfy $\lambda\log(1/\delta_\lambda)\to\Lambda\in[0,\infty]$ as $\lambda\to0$, and define $t_*\in[t_1,1]$ by
+\begin{equation}\label{eq:tstar}
+ \frac1{t_*}=\max\Bigl(1,\ \frac1{t_1}-\frac\Lambda{2x_0}\Bigr).
+\end{equation}
+Then $(U,F_\lambda,F_\lambda')$ converges locally in law to $(U,F^{(t_*)},F'^{(t_*)})$ as $\lambda\to0$. If $G_n$ and $\lambda_n$ are as in Corollary~\ref{cor:one}, then the two $\lambda_n$-processes on $G_n$ with $\delta=\delta_{\lambda_n}$, seen from a uniform vertex, converge locally in law to the same limit. For the random graphs in Corollary~\ref{cor:one} this is again meant in probability, for the law given $G_n$.
+\end{theorem}
+
+If $\delta$ is fixed, then $\Lambda=0$ and $t_*=t_1$, whatever the value of $\delta$ is. For $t_0=0$ and $\delta=1$ the lightning of the two processes is independent, and the limit is the pair in~\cite[Theorem 3]{RST21}, as expected there. So the two processes on $G_n$ have different refused edges near a typical vertex, with probability bounded away from $0$, although the lightning is so rare that near this vertex there is no strike with probability tending to $1$.
+
+For $t_0=0$ and $0\le\Lambda\le2x_0=0.2793\ldots$ the time $t_*$ takes all values in $[\frac12,1]$. So each of the fixed points $\nu^{(t)}$ found in~\cite{ShmFP} is the limit for two processes on finite graphs which have a small part of their lightning separate from the beginning. With $\Lambda=0$ and $t_0=t>\frac12$ one gets the same limit from two processes with the same lightning up to time $t$. This answers for the rates above the question stated as Problem 3 in~\cite{ShmFP}. If $\Lambda\ge2x_0(\frac1{t_1}-1)$, then the two processes are equal in the limit.
+
+One can also separate the lightning at the beginning and not at the end.
+
+\begin{proposition}\label{prop:early}
+Let $t_0\in(0,1]$. If the strikes of the two processes are independent up to time $t_0$ and the same after it, then $(U,F_\lambda,F_\lambda')$ converges locally in law to $(U,F^{(1/2)},F'^{(1/2)})$ as $\lambda\to0$, and the same holds on finite graphs as in Theorem~\ref{thm:two}.
+\end{proposition}
+
+For $t_0<\frac12$ only a proportion of order $\lambda$ of the vertices is frozen differently at time $t_0$. By the proposition this small difference is not forgotten, although all later strikes are the same.
+
+That the scale is exponential can be seen from the proof of Theorem~\ref{thm:fixedrate}. The history of a vertex $v$ in the first process depends on the marks in a random region $V$, whose mean size $m_\lambda$ is at most $e^{C/\lambda}$. Given the first process, each of its strikes is a separate one with probability at most $\delta$, and the separate strikes of the second process are independent of $V$. So with probability at least $1-2\delta m_\lambda$ the marks of both processes are the same in $V$, and then $v$ has the same history in both. Hence the two processes are equal in the limit if $\delta m_\lambda\to0$. With $t_0=0$ Theorem~\ref{thm:two} shows that conversely $m_\lambda\ge e^{(2x_0-o(1))/\lambda}$.
+
+\subsection*{Method}
+On the tree the cluster of a vertex at time $t$ is a random finite tree whose size has an explicit law, given by Catalan numbers. This leads to a differential equation for the probability that the root of a branch is warm (Section~\ref{sec:tree}). When $\lambda\to0$ the equation approaches the boundary of its domain just after time $\frac12$ and stays at distance of order $\lambda$ from it.
+To compare the tree with finite graphs we explore the vertices whose marks can influence a given vertex: its cluster, then the clusters at the refused edges, at the earlier times at which these were refused, and so on. The expected number of such vertices is at most $e^{C/\lambda}$ (Section~\ref{sec:region}).
+
+For two processes the limit is some fixed point of the map in~\eqref{eq:biv}. The difficulty is to find out which one. For positive $\lambda$ the processes separate because of different strikes, but the density of the strikes tends to $0$. After time $\frac12$ the tree is at distance about $\lambda t/2$ from criticality, and there the density $\gamma(t)$ of the separation satisfies, as long as it is small, a linear integral equation. Its solutions grow at rate $2x_0/(\lambda t^2)$, where $x_0$ comes from~\eqref{eq:x0}. The integral of this rate from $t_1$ to $t$ is $\frac{2x_0}\lambda(\frac1{t_1}-\frac1t)$. The separation starts at size $\delta\lambda$, and this gives~\eqref{eq:tstar}.
+When $\gamma$ is no longer exponentially small, the linear equation is not sufficient. We show in Section~\ref{sec:lower}, from an exact formula for $\gamma$, that $\gamma$ doubles in each time interval of length $M\max(\gamma,\lambda)$, with a constant $M$, as long as the two processes are close to each other. So $\gamma$ reaches order $1$ after a short time. Section~\ref{sec:limit} contains the proofs of Theorem~\ref{thm:two} and Proposition~\ref{prop:early}.
+
+\subsection*{Other work}
+Van den Berg, Kiss and Nolin~\cite{BKN12} study the binary tree with clusters that freeze when they are large and finite. R\'ath~\cite{Rat09} treats the complete graph with the lightning rule used here, R\'ath, Sz\H{o}ke and Yeo~\cite{RSY26} prove limit theorems for its window process, and Crane, R\'ath and Yeo~\cite{CRY21} describe local limits of the mean field forest fire model.
+Yeo~\cite{Yeo18} studies frozen percolation on inhomogeneous random graphs. The local limit up to time $\frac12$ is treated in~\cite{ShmRare}, on graphs of degree at most three and for every $\lambda_n\to0$. We do not know of earlier work on Problem 2 after time $\frac12$.
+
+\section{The process on the tree at positive lightning rate}\label{sec:tree}
+
+In this section we compute the law of the freezing time of the root of a branch of $\T$ for $\lambda>0$, and construct the $\lambda$-process on $\T$ from it.
+
+Let $C(z)=\sum_{k\ge0}\Cat_kz^k=\frac{1-\sqrt{1-4z}}{2z}$ for $0\le z\le\frac14$, so $C=1+zC^2$. For $\beta\in[0,1]$, $t\in(0,1]$ and $z=t\beta e^{-\lambda t}\le\frac14$ put
+\begin{equation}\label{eq:h}
+ h(\beta,t)=\sum_{k\ge1}\Cat_kt^{k-1}\beta^{k+1}e^{-\lambda kt}=\frac\beta t\bigl(C(z)-1\bigr),\qquad h(\beta,0)=\beta^2 .
+\end{equation}
+Then $\beta+th=\beta C(z)$, so $h=e^{-\lambda t}(\beta+th)^2$, and $h$ is increasing in $\beta$.
+
+\begin{lemma}\label{lem:ode}
+There is exactly one Lipschitz function $\beta$ on $[0,1]$ with $\beta(0)=1$, $t\beta e^{-\lambda t}\le\frac14$ and $\beta'=-h(\beta,t)$ for almost every $t$. Put $H(t)=h(\beta(t),t)$ and $\kappa(t)=2te^{-\lambda t}(\beta+tH)=1-\sqrt{1-4z}$. Then $\sup\kappa<1$, $\beta$ and $H$ are continuously differentiable, $0<H\le1$, and
+\begin{equation}\label{eq:Hprime}
+ H'=-\frac{\lambda H}{1-\kappa}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $\beta_1,\beta_2$ are two solutions, then $((\beta_1-\beta_2)^2)'=-2(\beta_1-\beta_2)(h(\beta_1,t)-h(\beta_2,t))\le0$, so they are equal. Near $t=0$ the equation is smooth, and it stays so as long as $\kappa<1$. Differentiate $H=e^{-\lambda t}(\beta+tH)^2$ and use $\beta'=-H$. This gives $H'=-\lambda H+\kappa H'$, which is~\eqref{eq:Hprime}.
+So $H$ decreases from $H(0)=1$ and stays positive while $\kappa<1$, and $\beta\ge1-t$. For $t>0$
+\begin{equation}\label{eq:kappaprime}
+ \kappa'=\kappa\Bigl(\frac1t-\lambda\Bigr)+2t^2e^{-\lambda t}H'=\kappa\Bigl(\frac1t-\lambda\Bigr)-\frac{2\lambda t^2e^{-\lambda t}H}{1-\kappa}.
+\end{equation}
+Suppose that $\kappa$ gets arbitrarily close to $1$ on the interval of existence. When $\kappa$ is close to $1$, $t$ is bounded below because $\kappa\le4t$, and $H$ is bounded below because $\beta+tH=\kappa e^{\lambda t}/(2t)$. So there is an $\eta=\eta(\lambda)>0$ with $\kappa'<0$ whenever $\kappa>1-\eta$. As $\kappa(0)=0$, $\kappa$ never exceeds $1-\eta$. So the solution extends to $[0,1]$.
+\end{proof}
+
+Let $\nu_\lambda$ be the law on $[0,1]\cup\{\infty\}$ with $\nu_\lambda((t,\infty])=H(t)$.
+
+\begin{lemma}\label{lem:rde}
+Let $Y_1,Y_2$ have law $\nu_\lambda$, let $U_1,U_2$ be uniform on $[0,1]$ and $T$ exponential of rate $\lambda$, all independent. Then $T\wedge\chi(U_1,Y_1)\wedge\chi(U_2,Y_2)$ has law $\nu_\lambda$, if values above $1$ are read as $\infty$.
+\end{lemma}
+
+\begin{proof}
+With $M=1-H$ we have $\P(\chi(U_1,Y_1)\le t)=\int_0^ts\,dM(s)=tM(t)-\int_0^tM=1-(tH(t)+\beta(t))$, because $\beta(t)=1-\int_0^tH$. So the minimum exceeds $t$ with probability $e^{-\lambda t}(\beta+tH)^2=H(t)$.
+\end{proof}
+
+By Lemma~\ref{lem:rde} and Kolmogorov's theorem there is a process on $\T$ which consists of $U$, $T$ and times $Y_{(v,w)}$ such that
+\begin{equation}\label{eq:rec}
+ Y_{(v,w)}=T_w\wedge\min_x\chi\bigl(U_{wx},Y_{(w,x)}\bigr),
+\end{equation}
+with $x$ as in~\eqref{eq:rec0}, and such that on the boundary of each finite subtree $S$ the outward times are independent with law $\nu_\lambda$ and independent of the marks in $S$ and on its boundary edges. Put $\tau_v=T_v\wedge\min_x\chi(U_{vx},Y_{(v,x)})$ over the three neighbours $x$ of $v$, and let $F_\lambda$ be the set of edges $vw$ with
+$Y_{(v,w)}\le U_{vw}$ or $Y_{(w,v)}\le U_{vw}$. Let the edges in $F_\lambda$ be refused and the others open at their times. Ties have probability $0$. We check that this is a $\lambda$-process with freezing times $\tau$.
+\begin{enumerate}
+\item[(a)] As $\chi(u,\cdot)>u$, $\tau_y<U_{xy}$ if and only if $Y_{(x,y)}<U_{xy}$. So $xy$ is refused if and only if $x$ or $y$ is frozen before $U_{xy}$.
+\item[(b)] If $xy$ opens, then $\chi(U_{xy},Y_{(x,y)})=Y_{(x,y)}$, so $\tau_x=Y_{(y,x)}\wedge Y_{(x,y)}=\tau_y$. So $\tau$ is constant on open clusters.
+\item[(c)] Let $xy$ be refused. If $Y_{(x,y)}<U_{xy}$, then $\chi(U_{xy},Y_{(x,y)})=\infty$. If $Y_{(x,y)}>U_{xy}$, then $x$ is frozen first and $\tau_x<U_{xy}<\chi(U_{xy},Y_{(x,y)})$. In both cases $y$ does not contribute to the minimum in $\tau_x$. So if the open cluster $K$ of $x$ is finite, iteration of~\eqref{eq:rec} gives $\tau_x=\min\{T_v:v\in K\}$, if this is at most $1$.
+\end{enumerate}
+The same holds in a single branch, with $Y_{(v,w)}$ as the freezing time of its root $w$. It remains to see that clusters are finite.
+
+\begin{lemma}\label{lem:finite}
+Almost surely, for every vertex $v$ of $\T$, the open cluster of $v$ at time $1$, or just before $\tau_v$ if $\tau_v\le1$, is finite.
+\end{lemma}
+
+\begin{proof}
+Consider a branch with root $w$ and fix $t$. The vertex $w$ is warm at time $t$ with a given binary tree $K$ of $k$ vertices as its cluster if all strikes in $K$ are later than $t$, the $k-1$ inner edges have times at most $t$, and at each of the $k+1$ boundary edges either $U>t$ or $Y\le U\le t$. The last event has probability
+$1-t+\int_0^t(t-s)\,dM(s)=1-t+\int_0^tM=\beta(t)$. So the probability is
+\begin{equation}\label{eq:pK}
+ p_K(t)=t^{k-1}\beta(t)^{k+1}e^{-\lambda kt},
+\end{equation}
+and the sum over all $K$ is $h(\beta(t),t)=H(t)=\P(w\text{ warm at }t)$. So a cluster that is warm at a rational time or at time $1$ is finite.
+
+We exclude clusters whose size tends to infinity as $s$ increases to $\tau_w\le1$. A warm cluster of $k$ vertices is struck at rate $\lambda k$, since given the cluster at time $s$ the strikes in it are later than $s$, without memory, and independent of the other marks. So $w$ freezes in $[0,t]$ by a strike on a finite cluster with probability
+\[ \lambda\int_0^t\sum_{k\ge1}k\,\Cat_ks^{k-1}\beta^{k+1}e^{-\lambda ks}\,ds . \]
+From $C=1+zC^2$ we get $zC'(z)=(C-1)/\sqrt{1-4z}$. So the sum is $H(s)/(1-\kappa(s))$, and by~\eqref{eq:Hprime} the integral is $1-H(t)=\P(\tau_w\le t)$. So freezing happens by a strike on a finite cluster almost surely. For a vertex $o$ of $\T$ with its three branches put $b=\beta+tH$. Then $\P(o\text{ warm at }t)=e^{-\lambda t}b^3$, while the expected size of the cluster of $o$ at time $t$ on the event that $o$ is warm is
+$e^{-\lambda t}\bigl(b^3+3b^2tH/(1-\kappa)\bigr)$. As $b'=tH'=-\lambda tH/(1-\kappa)$, $\lambda$ times the second quantity is minus the derivative of the first, and the same conclusion holds. If $o$ is warm at time $t$, its cluster is finite because the branch behind every open edge at $o$ has a root that is warm at time $t$.
+\end{proof}
+
+We need two bounds that are uniform in $\lambda$.
+
+\begin{lemma}\label{lem:kappa}
+There is an absolute constant $c>0$ such that $\kappa\le1-c\lambda$ on $[0,1]$ for $0<\lambda\le1$. For all $\lambda>0$ we have $\beta(1)\ge\frac14$.
+\end{lemma}
+
+\begin{proof}
+If $\kappa<\frac12$ everywhere, there is nothing to prove. Otherwise let $\kappa$ be maximal at $t$, with $\kappa(t)\ge\frac12$. As $\kappa\le4t$, $t\ge\frac18$. At $t$ we have $\kappa'\ge0$, so by~\eqref{eq:kappaprime} $2\lambda t^2e^{-\lambda t}H\le(1-\kappa)\kappa/t$. As $H=e^{-\lambda t}(\beta+tH)^2=\kappa^2e^{\lambda t}/(4t^2)\ge\frac1{16}$, this gives $1-\kappa\ge2\lambda t^3e^{-1}/16$.
+For the second claim, $\beta(\frac12)\ge\frac12$, and $H=\frac\beta t(C(z)-1)\le\beta/t$ since $C\le2$. So $\beta'\ge-\beta/t$ and $\beta(1)\ge\frac12\beta(\frac12)$.
+\end{proof}
+
+\section{The region that determines a vertex}\label{sec:region}
+
+Let $G$ be a finite graph with its $\lambda$-process, or $\T$ with the process of Section~\ref{sec:tree}. For a vertex $v$ and $t\in[0,1]$ let $\mathcal C(v,t)$ be the open cluster of $v$ at time $t$; it does not change after $\tau_v$. Let $I(v,t)$ be the smallest sets of pairs (vertex, time) such that
+\begin{itemize}
+\item $(x,t)\in I(v,t)$ for every $x\in\mathcal C(v,t)$;
+\item if $x\in\mathcal C(v,t)$, the edge $xy$ is refused, $U_{xy}\le t$ and $U_{xy}<\tau_v$, then $I(y,U_{xy})\subset I(v,t)$.
+\end{itemize}
+In the second case $x$ is warm just before $U_{xy}$, so $y$ is frozen before $U_{xy}$. The times decrease along such steps. Let $V(v,t)$ be the set of vertices that occur in $I(v,t)$; see Figure~\ref{fig:region}. If $(x,s)\in I(v,t)$, then $I(x,s)\subset I(v,t)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.95,every node/.style={font=\small},
+ v/.style={circle,fill,inner sep=1.4pt},f/.style={circle,draw,fill=white,inner sep=1.4pt}]
+\draw[gray] (0,0) ellipse (1.7 and .95);
+\node[v,label=below:$v$] (a) at (-.2,-.1) {}; \node[v] (b) at (-1.1,.3) {}; \node[v] (c) at (.7,.4) {}; \node[v] (d) at (1.1,-.4) {};
+\draw (a)--(b) (a)--(c) (a)--(d);
+\draw[gray] (5,.75) ellipse (1.35 and .75);
+\node[f] (e) at (4.2,.7) {}; \node[f] (g) at (5.1,1.05) {}; \node[f] (h) at (5.8,.5) {};
+\draw (e)--(g) (e)--(h);
+\draw[dashed] (c)--node[above]{$u$}(e);
+\draw[gray] (9,.9) ellipse (1 and .6);
+\node[f] (i) at (8.5,.9) {}; \node[f] (j) at (9.4,1.05) {}; \draw (i)--(j);
+\draw[dashed] (h)--node[below]{$u'$}(i);
+\draw[gray] (4.6,-1.15) ellipse (.8 and .5);
+\node[f] (k) at (4.3,-1.1) {}; \node[f] (l) at (5,-1.2) {}; \draw (k)--(l);
+\draw[dashed] (d)--node[below]{$u''$}(k);
+\node at (0,-1.35) {time $t$}; \node at (6.9,1.35) {time $u$}; \node at (9,-.05) {time $u'$}; \node at (6.1,-1.2) {time $u''$};
+\end{tikzpicture}
+\caption{The region $V(v,t)$. The cluster of $v$ at time $t$ is on the left. Dashed edges were refused at the times $u,u''<t$ and $u'<u$. At each of them the exploration continues with the cluster that was frozen at that time (white vertices).}\label{fig:region}
+\end{figure}
+
+\begin{lemma}\label{lem:local}
+Let $G$ and $G'$ be two such graphs whose balls of radius $R$ around $o$ and $o'$ are identified, together with their marks. Suppose that in $G$ the set $V(v,t)$ is finite and contained in the ball of radius $R-1$ around $o$. Then for every $(x,s)\in I(v,t)$ the cluster of $x$ and its status, warm or frozen, are the same in $G$ and $G'$ at every time up to $s$.
+\end{lemma}
+
+\begin{proof}
+The clusters concerned are finite. As long as the two graphs agree, their next change comes from one of the finitely many marks in the ball of radius $R$. So if the claim fails, there is a first time $u$ at which it fails, for some $(x,s)\in I(v,t)$ with $u\le s$. Just before $u$ the cluster $K$ of $x$ and its status are the same in both graphs, and $K\subset\mathcal C(x,s)$ lies in the ball of radius $R-1$.
+So the marks of the vertices of $K$ and of all edges at $K$ are the same. The state of $x$ can change at time $u$ only if $x$ is warm just before $u$ and a vertex of $K$ is struck at $u$, or an edge $zy$ with $z\in K$, $y\notin K$ has $U_{zy}=u$. A strike has the same effect in both graphs. If $zy$ opens in $G$, then $y\in\mathcal C(x,s)$, so $(y,s)\in I(v,t)$. Just before $u$ the vertex $y$ is warm in $G$, with some cluster $K'$,
+and the same holds in $G'$. So $zy$ opens in $G'$ and gives $K\cup K'$ in both graphs. If $zy$ is refused in $G$, then $y$ is frozen in $G$ before $u$, and $(y,u)\in I(v,t)$. So $y$ is frozen in $G'$ before $u$, and $zy$ is refused in $G'$. In all cases the states agree at time $u$, a contradiction.
+\end{proof}
+
+The proof uses only the marks of the vertices in $V(v,t)$ and of the edges at these vertices. So the conclusion holds for any graph $G'$ if there is an injective map from $V(v,t)$ to its vertices that preserves these edges and marks, and if edges that leave $V(v,t)$ correspond to edges that leave its image. In particular, a change of the marks elsewhere does not change $I(v,t)$ and the histories of its vertices.
+
+\begin{lemma}\label{lem:region}
+There is an absolute constant $C$ such that $\E|V(o,1)|\le e^{C/\lambda}$ for $0<\lambda\le1$ and every vertex $o$ of $\T$. For $\lambda>1$ the expectation is finite.
+\end{lemma}
+
+\begin{proof}
+First take a branch with root $w$ and its own process, and let $K$ be a binary tree with $k$ vertices. The cluster $\mathcal C(w,t)$ is $K$ if $w$ is warm at time $t$ with cluster $K$, or if $w$ freezes at a time $s\le t$ with cluster $K$. The latter has density $\lambda kp_K(s)\,ds$. In both cases the $k+1$ boundary edges of $K$ are independent, given the event, and for each of them $U>s$, or $Y<U\le s$ with $Y$ the freezing time of the root of the branch behind it
+(put $s=t$ in the first case). This has probability $\beta(s)\ge\frac14$. In the second alternative the exploration continues in that branch with the final time $U$, on the event that its root is frozen before $U$. It stays there, because the edge to $K$ has time $U$, and up to this time the root behaves as in the branch process, which is independent of $U$.
+
+For $j\ge0$ let $g_j(t)$ be the expected number of pairs in $I(w,t)$ that are reached over at most $j$ refused edges, on the event that $w$ is frozen by time $t$, and $\mathcal G_j(t)=\int_0^tg_j$, $\mathcal G_{-1}=0$. A boundary edge contributes $\beta(s)^{-1}\E[1\{U\le s\}g_{j-1}(U)]=\mathcal G_{j-1}(s)/\beta(s)$. So
+\begin{equation}\label{eq:gj}
+ g_j(t)=\lambda\int_0^t\sum_Kkp_K(s)\Bigl(k+(k+1)\frac{\mathcal G_{j-1}(s)}{\beta(s)}\Bigr)ds .
+\end{equation}
+Here $\sum_Kk(k+1)p_K(s)=\frac\beta s\cdot2z(1-4z)^{-3/2}\le2(1-\kappa)^{-3}\le C'\lambda^{-3}$, as $z\le s\beta$ and $\sqrt{1-4z}=1-\kappa\ge c\lambda$. So $\mathcal G_j''\le C'\lambda^{-2}(1+4\mathcal G_{j-1})$ and $\mathcal G_j(0)=\mathcal G_j'(0)=0$. By induction $1+4\mathcal G_j(t)\le\cosh(at/\lambda)$ with $a=2\sqrt{C'}$, because this function solves the equation with equality. The bound does not depend on $j$, so it holds for the limit $\mathcal G$, and
+by~\eqref{eq:gj} $\mathcal G'(t)\le C''\lambda^{-2}\cosh(a/\lambda)$. On the event that $w$ is warm at time $t$ the expected number of pairs is $\sum_Kp_K(t)(k+(k+1)\mathcal G(t)/\beta(t))\le C''\lambda^{-1}(1+4\mathcal G(t))$. Together $\E|V(w,1)|\le e^{C/\lambda}$.
+
+For a vertex $o$ of $\T$ the computation is the same, with clusters $K$ that contain $o$. They have $k+2$ boundary edges and probability $s^{k-1}\beta^{k+2}e^{-\lambda ks}$, and their number is the coefficient of $z^{k-1}$ in $C(z)^3$. The sums have singularities of the same order, so the bound is the same with another constant. For $\lambda>1$ use $\sup\kappa<1$ from Lemma~\ref{lem:ode} in place of $1-\kappa\ge c\lambda$.
+\end{proof}
+
+For the random graphs it is better to compare only the region and not a whole ball.
+
+\begin{lemma}\label{lem:rr}
+Let $G_n$ be the three-regular multigraph on $n$ vertices given by the configuration model, and let $o_n,o_n'$ be independent uniform vertices. There is an absolute constant $C$ such that for $0<\lambda\le1$, $r\ge1$ and $L\ge1$ the $\lambda$-process on $G_n$ can be coupled with two independent $\lambda$-processes on $\T$ so that, outside an event of probability at most
+\[ C\Bigl(\frac{2^re^{C/\lambda}}L+\frac{L^2}n\Bigr), \]
+the balls of radius $r$ around $o_n$ and $o_n'$ are disjoint, and their edges and vertices have the same histories on $[0,1]$ as those in the balls of radius $r$ around $o$ in the first and in the second tree.
+\end{lemma}
+
+\begin{proof}
+We may assume that $L^2\le n$. Number the three half-edges at each vertex of $G_n$ and of $\T$. On $\T$ we take these numbers independent and uniform. We write a vertex of $\T$ as the sequence of the numbers on its path from $o$, so that finite subtrees that contain $o$ are considered as numbered trees with root $o$. In $\T$ let $S$ be the union of the sets $V(v,1)$ over the ball of radius $r$ around $o$. This is a connected set that contains the ball. For a finite set $A$ the event $S=A$ depends only on the numbers and marks at $A$, that is, on the marks of the vertices of $A$ and of all edges with an end in $A$, by the remark after Lemma~\ref{lem:local}.
+
+Let $A$ be a possible value of $S$ with its numbers and marks, for which $|A|=k$. We say that $A$ occurs at $o_n$ if there is an injective map from $A$ to the vertices of $G_n$ with $o\mapsto o_n$ that preserves the edges in $A$, the numbers and the marks at $A$, and if the other half-edges at the image of $A$ are paired with half-edges outside this image. Then by the same remark the histories in the ball of radius $r$ around $o_n$ are those on $\T$. At most one $A$ occurs at $o_n$. Indeed, if $A$ and $A'$ occur, then the numbers and marks of both agree on $A\cap A'$. We can extend them to $A\cup A'$ and by independent marks to all of $\T$, and get $S=A$ and $S=A'$.
+
+To find the edges of $A$ in $G_n$ we pair the half-edges one by one. The $i$-th edge must lead to one of the $n-i$ new vertices and to a half-edge with a given number, and this has probability $\frac{n-i}{3n-2i+1}\ge\frac13(1-\frac in)$. On $\T$ it is $\frac13$. The $k+2$ other half-edges lead out of the image and to different edges, with probability at least $1-Ck^2/n$. So $A$ occurs at $o_n$ with probability, or density in the marks, at least $1-Ck^2/n$ times the one on $\T$. If we do this for $o_n$ and then for $o_n'$, we get in the same way that $A$ occurs at $o_n$ and $A'$ at $o_n'$, with disjoint images and all other half-edges at the two images paired with half-edges outside both, with density at least $1-C(k+k')^2/n$ times the product of the two densities on $\T$. We sum over all $A,A'$ with at most $L$ vertices. So there is a coupling as claimed outside an event of probability at most $2\P(|S|>L)+CL^2/n$, and $\P(|S|>L)\le3\cdot2^re^{C/\lambda}/L$ by Lemma~\ref{lem:region}.
+\end{proof}
+
+By Lemma~\ref{lem:region}, $V(o,1)$ is finite almost surely. Lemma~\ref{lem:local}, applied to $\T$ and its ball of radius $R$ with the same marks, shows that the history near $o$ on $\T$ is the limit in probability, as $R\to\infty$, of a function of the marks in this ball. So the process on $\T$ is a measurable function of the marks.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixedrate}]
+Couple the marks so that, outside an event of probability $b_n(R)$, the balls of radius $R$ around $o_n$ and $o$ are identified with their marks. If $V(v,1)$ is in the ball of radius $R-1$ of $\T$ for every $v$ in the ball of radius $r$, then by Lemma~\ref{lem:local}, with $\T$ as $G$ and $G_n$ as $G'$, these $v$ have the same history, and so do the edges between them. The set $V(v,1)$ is connected and contains $v$. If it leaves the ball of radius $R-1$,
+it has at least $R-r$ vertices. By Lemma~\ref{lem:region} and Markov's inequality this happens for some $v$ in the ball of radius $r$ with probability at most $3\cdot2^re^{C/\lambda}/(R-r)$. This gives~\eqref{eq:quant} after a change of $C$. For $\lambda>1$ the same argument with $\E|V(o,1)|<\infty$ gives the convergence.
+\end{proof}
+
+The coupling handles several processes on the same graph at once, with the sum of the errors. So Theorem~\ref{thm:fixedrate} and Lemma~\ref{lem:rr} hold for the pairs of processes in Theorem~\ref{thm:two} too, with constants that do not depend on $\delta$. Moreover the same arguments apply to a single branch of $\T$, and there $Y_{(v,w)}$ is a function of the marks in the branch behind $vw$. So for a pair of processes the pairs $(Y_{(v,w)},Y'_{(v,w)})$ that belong to disjoint branches are independent.
+
+\section{One process as the rate tends to zero}\label{sec:one}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Write $\beta_\lambda$, $H_\lambda$, $h_\lambda$ for the functions in Section~\ref{sec:tree}. The functions $\beta_\lambda$ are Lipschitz with constant $1$ and have values in $[0,1]$. Let $\beta$ be a limit along a sequence $\lambda_j\to0$. Then $t\beta\le\frac14$, and $h_\lambda(\beta_\lambda(t),t)\to h_0(\beta(t),t)$ for each $t>0$, because $C$ is continuous on $[0,\frac14]$. As $H_\lambda\le1$, dominated convergence gives
+$\beta'=-h_0(\beta,t)$ almost everywhere, with $\beta(0)=1$. The proof of uniqueness in Lemma~\ref{lem:ode} holds for $\lambda=0$. The function
+\begin{equation}\label{eq:beta0}
+ \beta(t)=1-t\ \ (t\le\tfrac12),\qquad\beta(t)=\frac1{4t}\ \ (t\ge\tfrac12)
+\end{equation}
+is a solution. Indeed, for $t\le\frac12$ we have $\sqrt{1-4t(1-t)}=1-2t$, $C=\frac1{1-t}$ and $h_0=1$. For $t\ge\frac12$ we have $z=\frac14$, $C=2$ and $h_0=\beta/t=\frac1{4t^2}$. So $\beta_\lambda\to\beta$ and $H_\lambda(t)\to\nu((t,\infty])$ for every $t>0$, that is, $\nu_\lambda\to\nu$ weakly.
+
+Take a finite subtree $S$ of $\T$. The outward times on its boundary are independent with law $\nu_\lambda$ and independent of the marks in $S$ and on its boundary edges, and the strikes in $S$ tend to infinity. By Skorokhod's theorem we may let the boundary times converge almost surely. The map $\chi$ is continuous at $(u,y)$ if $u\ne y$. All comparisons in the recursion inside $S$ are between a time $U$ and a directed time that is independent of it, so ties have probability $0$ in the limit.
+By induction from the boundary, all directed times in $S$, the set $F_\lambda\cap S$ and the freezing times in $S$ converge almost surely to those built with $\nu$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:one}]
+For fixed $r$ use~\eqref{eq:quant} with $R=R_n$, and then Theorem~\ref{thm:one}. For the random three-regular graph use Lemma~\ref{lem:rr} with $L=n^{1/3}$. If $\lambda_n\log n\ge C_0$ with $C_0=6C$, then $e^{C/\lambda_n}\le n^{1/6}$, and the error tends to $0$. Take an event for the ball of radius $r$ whose boundary has probability $0$ under the limit law, and let $p$ be its probability under this law. Let $f_n$ be the proportion of the vertices of the multigraph $G_n$ at which the event occurs, and let $p(G_n)=\E[f_n\mid G_n]$. By the lemma and Theorem~\ref{thm:one}, $\E f_n\to p$ and $\E f_n^2\to p^2$. As $(\E f_n)^2\le\E p(G_n)^2\le\E f_n^2$, also $\E p(G_n)^2\to p^2$, and so $p(G_n)\to p$ in probability. The multigraph is simple with probability bounded below~\cite{Bol80}, so the same is true for the uniform three-regular graph.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rate}]
+There are finite connected three-regular graphs of arbitrarily large girth~\cite{ES63}. Let $\mathcal H_m$ be such a graph with $m$ vertices, where $m\to\infty$ along a sequence and the girth tends to infinity, and let $xy$ be an edge on a cycle of $\mathcal H_m$. Take $N=2^m$ copies of $\mathcal H_m$ in cyclic order, remove from each copy the edge that corresponds to $xy$, and join the copy of $y$ in each to the copy of $x$ in the next one. The graph $G=G_n$ is connected and three-regular, and it has $mN$ vertices. A uniform vertex has distance larger than $r$ from all new edges with probability at least $1-6\cdot2^r/m$, so these graphs converge locally to $\T$. Let $\lambda=m^{-3}$. Then $1/|G|\ll\lambda\ll1$.
+
+The cluster of a vertex $v$ at time $t$ is contained in the set of vertices that are joined to $v$ by edges with $U_e\le t$. This set meets at most $N$ copies, and the expected number of copies which it meets is at most $1+\frac{2t}{1-t}$, because consecutive copies are joined by a single edge. While $v$ is warm it freezes at rate $\lambda$ times the size of its cluster. So
+\[ \P(\tau_v\le1)\le\lambda m\int_0^1\min\Bigl(N,1+\frac{2t}{1-t}\Bigr)dt\le\lambda m\,(3+2\log N)\le\frac5m . \]
+So by the union bound over the vertices of the ball, with probability tending to $1$ all vertices in the ball of radius $r+1$ around $o_n$ are warm on $[0,1]$, and no edge at the ball of radius $r$ is refused. In the process of Aldous a given edge $vw$ is refused with probability at least $\P(Y_{(v,w)}\le U_{vw})=\int_{1/2}^1\bigl(1-\frac1{4u^2}\bigr)du=\frac14$.
+\end{proof}
+
+In Corollary~\ref{cor:one} the empirical law of the marked balls in $G_n$ converges as well, in probability. To see this, apply the corollary to two independent uniform vertices with radius $\lfloor R_n/8\rfloor$. Since $2^{R_n}\le|G_n|$ for large $n$, the two balls are disjoint with probability tending to $1$, so the variance of the frequency of a local event tends to $0$.
+
+
+\section{The equation for two processes}\label{sec:pair}
+
+Fix $t_0\in[0,1)$, $\delta\in(0,1]$ and $\lambda\in(0,1]$. Consider the two $\lambda$-processes of Theorem~\ref{thm:two} on a branch of $\T$ with root $w$, and let $Y,Y'$ be the freezing times of $w$. The two processes have the same history up to time $t_0$. So $Y=Y'$ if one of them is at most $t_0$. Let $U$ be uniform on $[0,1]$, independent of $(Y,Y')$. Put
+\[ Q(s,t)=\P(Y>s,\,Y'>t),\qquad B(s,t)=\P\bigl(\chi(U,Y)>s,\,\chi(U,Y')>t\bigr). \]
+Then $Q$ and $B$ are symmetric. The proof of Lemma~\ref{lem:rde} shows that $\P(\chi(U,Y')>t)=b(t)$, where $b(t)=\beta(t)+tH(t)$. Moreover $H=e^{-\lambda t}b^2$ and
+\begin{equation}\label{eq:kb}
+ \kappa(t)=2te^{-\lambda t}b(t)=2te^{-\lambda t/2}\sqrt{H(t)},\qquad b'(t)=tH'(t).
+\end{equation}
+If $s\le t_0$ and $s\le t$, then $Y\le s$ implies $Y'=Y\le t$. So $Y'>t$ implies $Y>s$, and $\chi(U,Y')>t$ implies $\chi(U,Y)>s$. Hence
+\begin{equation}\label{eq:early}
+ Q(s,t)=H(t),\qquad B(s,t)=b(t)\qquad(s\le t_0,\ s\le t).
+\end{equation}
+Let $t_0\le s\le t$. The probability that $w$ is not struck by time $s$ in the first process and not by time $t$ in the second one is $\varepsilon=\varepsilon(s,t)=e^{-\lambda(t+\delta(s-t_0))}$. The two branches behind $w$ are independent, so as in Lemma~\ref{lem:rde}
+\begin{equation}\label{eq:QB}
+ Q(s,t)=\varepsilon B(s,t)^2\qquad(t_0\le s\le t).
+\end{equation}
+
+Now let $s\le t$. The complement of the event in $B(s,t)$ is $\{U<Y\le s\}\cup\{U<Y'\le t\}$. Given $U=u$, the event has probability
+\begin{align*}
+ &1-2H(u)+H(s)+H(t)+Q(u,u)-Q(u,t)-Q(s,u)+Q(s,t)&&(u<s),\\
+ &1-H(u)+H(t)&&(s<u<t),
+\end{align*}
+and $1$ if $u>t$. We integrate over $u$ and differentiate in $s$. The boundary terms cancel, and by symmetry
+\begin{equation}\label{eq:gam}
+ \partial_sB(s,t)-s\,\partial_sQ(s,t)=-\gamma(s),\qquad\gamma(s)=\int_0^s\bigl(\partial_2Q(u,s)-H'(s)\bigr)du .
+\end{equation}
+The right side does not depend on $t$. As $-\partial_2Q(u,s)\,ds=\P(Y>u,\,Y'\in ds)\le-H'(s)\,ds$, we have $\gamma\ge0$. In words, $\gamma(s)\,ds$ is the probability that $U<s$, $Y'\in ds$ and $Y\le U$. This is the event that at time $U$ the root is frozen in the first process only, and that it freezes at time $s$ in the second one. So $\gamma$ measures the separation of the two processes. For $s<t_0$ it vanishes.
+
+For $t_0\le s\le t$ put $W(s,t)=1-2s\varepsilon B(s,t)$, $a=-\partial_sB$ and $Z=-\partial_tB$. As $\partial_sQ=-\delta\lambda Q-2\varepsilon Ba$, \eqref{eq:gam} becomes
+\begin{equation}\label{eq:Wa}
+ W(s,t)\,a(s,t)=\gamma(s)+\delta\lambda sQ(s,t).
+\end{equation}
+Since $B(s,t)\le b(t)$ and $\varepsilon\le e^{-\lambda t}$, we have by Lemma~\ref{lem:kappa}
+\begin{equation}\label{eq:Wlow}
+ W(s,t)\ge1-\frac st\kappa(t)\ge1-\frac st+c\lambda\frac st,\qquad W(t_0,t)=1-\frac{t_0}t\kappa(t).
+\end{equation}
+
+These functions are regular enough for the computations below. By its formula $B$ is Lipschitz, so~\eqref{eq:gam} holds for almost every $s$, for each $t$. If we differentiate the formula in $t$ instead, we get for $s\le t$
+\begin{equation}\label{eq:dt}
+ \partial_tB(s,t)=tH'(t)-\int_0^s\partial_2Q(u,t)\,du+s\,\partial_tQ(s,t),
+\end{equation}
+where $\partial_tQ=-\lambda Q-2\varepsilon BZ$ for $s\ge t_0$ and $\partial_tQ=H'(t)$ for $s<t_0$. For $s\ge t_0$ this is a linear Volterra equation for $\partial_tB(\cdot,t)$ with continuous coefficients, in which $\partial_tB(s,t)$ has the factor $W(s,t)\ge1-\frac st+c\lambda\frac st\ge c'\lambda$ for a $c'>0$. So $\partial_tB$ is continuous for $t_0\le s\le t$, hence $\gamma$ is continuous on $[t_0,1]$, and by~\eqref{eq:Wa} so is $\partial_sB$.
+
+\begin{lemma}\label{lem:Gamma}
+Let $\Gamma(t)=W(t,t)Z(t,t)$ and $J(s;t)=\int_{t_0}^s\frac{1-W(u,t)}{u\,W(u,t)}\,du$. For $t\ge t_0$ we have $\Gamma(t)=\gamma(t)+\lambda tQ(t,t)$ and
+\begin{equation}\label{eq:Gamma}
+ \Gamma(t)=e^{-J(t;t)}\Bigl\{-tH'(t)\,W(t_0,t)-\int_{t_0}^t\bigl[\lambda(1-W)a+\delta\lambda^2uQ\bigr](u,t)\,e^{J(u;t)}\,du\Bigr\}.
+\end{equation}
+Moreover $\partial_sZ\le0$, so $Z(s,t)\le-tH'(t)$ for $t_0\le s\le t$.
+\end{lemma}
+
+\begin{proof}
+At $s=t$ the first formula in~\eqref{eq:dt} is $\partial_tB-t\,\partial_tQ=-\gamma(t)$. Insert $\partial_tQ$. This gives $W(t,t)Z(t,t)=\gamma(t)+\lambda tQ(t,t)$. By definition
+\[ \partial_sW=-(1-W)\Bigl(\frac1s-\delta\lambda\Bigr)+2s\varepsilon a,\qquad\partial_tW=\lambda(1-W)+2s\varepsilon Z . \]
+We differentiate $W\partial_sB=-\gamma(s)-\delta\lambda sQ$ in $t$ and use $2s\varepsilon B=1-W$:
+\[ W\partial_sZ=-\bigl[2s\varepsilon a+\delta\lambda(1-W)\bigr]Z-\lambda(1-W)a-\delta\lambda^2sQ . \]
+So $\partial_sZ\le0$. The bracket is $\partial_sW+(1-W)/s$, so
+\[ \partial_s(WZ)=-\frac{1-W}sZ-\lambda(1-W)a-\delta\lambda^2sQ . \]
+Multiply by $e^{J(s;t)}$ and integrate from $t_0$ to $t$. By~\eqref{eq:early} and~\eqref{eq:kb}, $Z(t_0,t)=-b'(t)=-tH'(t)$.
+\end{proof}
+
+\section{Growth of the separation}\label{sec:lower}
+
+We keep the notation of Section~\ref{sec:pair}. The proportion $\delta$ may depend on $\lambda$, and we write $\mu=\delta\lambda$ for the rate of the separate strikes. In this section and the next one $C,c'>0$ are constants which may change from line to line. They do not depend on $\lambda$, $\delta$ and $t$, and $\lambda$ is small.
+
+\subsection*{One process}
+Put $y(t)=1-\kappa(t)$ and $G(t)=-tH'(t)=\lambda tH(t)/y(t)$. As $H=\kappa^2e^{\lambda t}/(4t^2)$, \eqref{eq:kappaprime} reads
+\begin{equation}\label{eq:yprime}
+ y'=-\kappa\Bigl(\frac1t-\lambda\Bigr)+\frac{\lambda\kappa^2}{2y},\qquad G=\frac{\lambda\kappa^2e^{\lambda t}}{4ty}.
+\end{equation}
+
+\begin{lemma}\label{lem:y}
+\begin{enumerate}
+\item[(a)] For small $\lambda$ and all $t\in(0,1]$ we have $y(t)\ge\frac12\lambda t\kappa(t)^2$ and
+\[ 2t^2e^{-\lambda t}G(t)\le\frac1{1+(1-3\lambda)\lambda t}\le1 . \]
+Moreover $y(t)\ge\max(1-2t,c\lambda)$ and $G\le C$ on $[0,1]$.
+\item[(b)] As $\lambda\to0$, $y\to0$ uniformly on $[\frac12,1]$. Let $\eta,\zeta>0$. If $\lambda$ is small enough, then $y(t)\le(1+\eta)\frac{\lambda t}2$ and $G(t)\ge(1-2\eta)\frac1{2t^2}$ for $\frac12+\zeta\le t\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $q_\lambda=1-3\lambda$ and $\psi(t)=\frac12\lambda t\kappa^2(1+q_\lambda\lambda t)$. Then $y(0)=1>\psi(0)$. Suppose that $y(t)=\psi(t)$ for some $t$. As $\psi\le\lambda$, we have $\kappa\ge1-\lambda$ there, and $\frac{\lambda\kappa^2}{2y}=\frac1{t(1+q_\lambda\lambda t)}\ge\frac1t-q_\lambda\lambda$. So by~\eqref{eq:yprime}
+\[ y'\ge\frac{1-\kappa}t+(\kappa-q_\lambda)\lambda\ge\frac yt+2\lambda^2 . \]
+In particular $y'>0$, that is, $\kappa'<0$, and therefore $\psi'\le\frac\psi t+\frac12q_\lambda\lambda^2t\kappa^2<y'$. So $y-\psi$ cannot reach $0$ from above, and $y>\psi$ on $[0,1]$. With~\eqref{eq:yprime} this gives the first two bounds. We have $\kappa\le2t$ by~\eqref{eq:kb}, since $b\le1$, and $y\ge c\lambda$ by Lemma~\ref{lem:kappa}. Finally $G\le C$ follows from the second bound for $t\ge\frac14$, and from $y\ge\frac12$ for $t\le\frac14$.
+
+(b) By Section~\ref{sec:one} $H(t)$ converges to $\nu((t,\infty])$, uniformly since the limit is continuous. So $\kappa(t)=2te^{-\lambda t/2}\sqrt{H(t)}\to1$ uniformly on $[\frac12,1]$. If $t\ge\frac12$ and $y\ge(1+\eta)\frac{\lambda t}2$, then~\eqref{eq:yprime} gives
+\[ y'\le-\frac\kappa t\Bigl(1-\frac\kappa{1+\eta}-\lambda t\Bigr)\le-\frac\eta{4(1+\eta)} \]
+for small $\lambda$. As $y(\frac12)\to0$, $y$ falls below $(1+\eta)\frac{\lambda t}2$ before time $\frac12+\zeta$, and it stays below. The bound for $G$ follows from~\eqref{eq:yprime}.
+\end{proof}
+
+So after time $\frac12$ the process on the tree stays at distance about $\lambda t/2$ from criticality; see Figure~\ref{fig:kappa}.
+
+\subsection*{A lower bound for the separation}
+For $t_0\le s\le t$ let
+\[ W_0(s,t)=1-\frac st\kappa(t),\quad D=W-W_0,\quad A=a+\mu B,\quad p(s,t)=\int_s^t2\varepsilon(u,t)A(u,t)\,du . \]
+By~\eqref{eq:Wlow} $D\ge0$, and $D(t_0,t)=0$. If $\delta=0$, then the two processes are equal, $a=\gamma=0$ and $W=W_0$.
+
+\begin{lemma}\label{lem:id}
+For $t_0\le s\le t$ we have
+\begin{equation}\label{eq:D}
+ \frac{D(s,t)}s=\int_{t_0}^s2\varepsilon A\,du,\qquad \frac{W(s,t)}s=\frac{W(t,t)}t+\frac1s-\frac1t-p(s,t),
+\end{equation}
+\begin{equation}\label{eq:HQ}
+ 0\le H(t)-Q(t,t)\le\int_{t_0}^t2\varepsilon BA\,ds .
+\end{equation}
+For small $\lambda$ we have $p(s,t)\le2(\frac1s-\frac1t)$, and for every measurable set $S\subset[t_0,t]$ on which $p(s,t)\le\frac1s-\frac1t$
+\begin{equation}\label{eq:lowgam}
+ \gamma(t)\ge G(t)\int_S2\varepsilon A\,k\,ds-C\lambda\mu,\qquad k(s,t)=\frac{st}{W(s,t)}\Bigl(\frac1s-\frac1t-p(s,t)\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $W/s=\frac1s-2\varepsilon B$ and $\partial_s(2\varepsilon B)=-2\varepsilon A$. This gives~\eqref{eq:D}. As $H(t)=Q(t_0,t)$ and $\partial_sQ=-\mu Q-2\varepsilon Ba=-2\varepsilon B(a+\frac12\mu B)$, we get
+\[ H(t)-Q(t,t)=\int_{t_0}^t2\varepsilon BA_1\,ds,\qquad A_1=a+\tfrac12\mu B , \]
+and~\eqref{eq:HQ}. The equation for $\partial_sZ$ in the proof of Lemma~\ref{lem:Gamma} is $W\partial_sZ=-2s\varepsilon(AZ+\lambda BA_1)$, and $Z(t_0,t)=G(t)$. Now $\gamma(t)=W(t,t)Z(t,t)-\lambda tQ(t,t)$, $W(t,t)=y(t)+D(t,t)$ and $y(t)G(t)=\lambda tH(t)$. So
+\begin{align*}
+ \gamma(t)&=D(t,t)G(t)-W(t,t)\bigl(G(t)-Z(t,t)\bigr)+\lambda t\bigl(H(t)-Q(t,t)\bigr)\\
+ &=\int_{t_0}^t2\varepsilon\Bigl\{A\Bigl[tG(t)-sZ\,\frac{W(t,t)}{W(s,t)}\Bigr]+\lambda BA_1\Bigl[t-s\frac{W(t,t)}{W(s,t)}\Bigr]\Bigr\}ds .
+\end{align*}
+Since $Z\le G(t)$ by Lemma~\ref{lem:Gamma}, and since $t-sW(t,t)/W(s,t)=k(s,t)$ by~\eqref{eq:D},
+\begin{equation}\label{eq:kbound}
+ \gamma(t)\ge\int_{t_0}^t2\varepsilon\bigl(G(t)A+\lambda BA_1\bigr)k\,ds .
+\end{equation}
+
+We show that $k$ is almost nonnegative. We have $a(s,t)\,ds=\P(\chi(U,Y)\in ds,\,\chi(U,Y')>t)\le-b'(s)\,ds=G(s)\,ds$. By Lemma~\ref{lem:y}(a), and as $2\varepsilon B\le2e^{-\lambda t}b(t)=\kappa(t)/t$,
+\[ 2s^2\varepsilon A\le\frac{e^{-\mu(s-t_0)}}{1+(1-3\lambda)\lambda s}+\mu s\,\frac st\le1-v+v^2+\mu s,\qquad v=\mu(s-t_0)+(1-3\lambda)\lambda s, \]
+where we used $e^{-x}\le\frac1{1+x}$ and $\frac1{1+v}\le1-v+v^2$. As $t_0\le s$, $\mu s-v=\mu t_0-(1-3\lambda)\lambda s\le\lambda s(\delta-1+3\lambda)$, and $v^2\le4\lambda^2s$. So $2s^2\varepsilon A\le1$ if $\delta\le\frac12$ and $\lambda$ is small, and $2s^2\varepsilon A\le1+7\lambda^2$ in all cases. We integrate from $s$ to $t$. It follows that $p(s,t)\le\frac1s-\frac1t$ if $\delta\le\frac12$, and in all cases $p(s,t)\le(1+7\lambda^2)(\frac1s-\frac1t)$. So $k\ge0$ if $\delta\le\frac12$. For $\delta>\frac12$ we have $k\ge-7\lambda^2(t-s)/W(s,t)\ge-7\lambda^2$, since $W(s,t)\ge(t-s)/t$. As $A\le G+\mu\le C$, the points with $k<0$ contribute at least $-C\lambda^2\ge-2C\lambda\mu$ to the integral in~\eqref{eq:kbound}. Outside $S$ and these points the integrand is nonnegative.
+\end{proof}
+
+\subsection*{The separation doubles}
+The next lemma is the main step. If $W(\cdot,t)$ is as small as~\eqref{eq:Wlow} allows, then $a=(\gamma+\mu sQ)/W$ is large and by~\eqref{eq:lowgam} the separation grows by a logarithmic factor. If it is not, then $\Gamma(t)$ is large by~\eqref{eq:Gamma}.
+
+\begin{lemma}\label{lem:double}
+There is an absolute constant $M$ with the following property. Let $\zeta>0$ and $t_1+\zeta<t'\le1$, and consider a sequence $\lambda\to0$, with proportions $\delta=\delta_\lambda\in(0,1]$, along which $\sup_{t_0\le t\le t'}(H(t)-Q(t,t))\to0$. Then $\gamma\to0$ uniformly on $[t_1+\zeta,t']$, and for $\lambda$ small enough in this sequence:
+\begin{enumerate}
+\item[(a)] $\gamma(t)\ge\frac15\mu$ for $t_1+\zeta+M\lambda\le t\le t'$.
+\item[(b)] Let $g\ge\frac15\mu$, $\ell=\max(g,\lambda)$ and $t_1+\zeta\le t-M\ell<t\le t'$. If $\gamma\ge g$ on $[t-M\ell,t]$, then $\gamma(t)\ge2g$.
+\item[(c)] Let $\frac15\mu\le g_0\le\lambda$ and $c_4>0$. If $\gamma\ge g_0$ on $[T,T+M\lambda]\subset[t_1+\zeta,t']$, then $\gamma\ge c_4$ on the interval from $T+M\lambda\bigl(2+\log_2(\lambda/g_0)\bigr)+2Mc_4$ to $t'$, if this is not empty.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We claim that for small $\lambda$
+\begin{equation}\label{eq:GJ}
+ \Gamma(t)\ge\tfrac16W(t_0,t)e^{-J(t;t)}\qquad(t_1+\zeta\le t\le t').
+\end{equation}
+By Lemma~\ref{lem:y}(b) $G(t)\ge\frac13$. As $W\ge W_0$, we have $\frac{1-W}{uW}\le\frac{\kappa(t)/t}{1-u\kappa(t)/t}$, and so $e^{J(u;t)}\le W(t_0,t)/W_0(u,t)$. By~\eqref{eq:Gamma} it is enough to show that $\int_{t_0}^t\lambda(a+\mu)W_0^{-1}du\to0$, uniformly in $t$. For $u\le t-\frac\zeta2$ we have $W_0(u,t)\ge\frac\zeta2$ and $a\le C$, and this part is at most $C\lambda\zeta^{-1}$. For $u\ge t-\frac\zeta2\ge\frac12$ we use $W_0(u,t)\ge c'(t-u+\lambda)$ and
+\[ a(u,t)\le\frac{\gamma(u)+\mu}{W_0(u,t)},\qquad\gamma(u)\le\Gamma(u)=W(u,u)Z(u,u)\le CW(u,u) . \]
+By~\eqref{eq:QB} $W(u,u)=1-2u\sqrt{\varepsilon(u,u)\,Q(u,u)}$, and this differs from $y(u)=1-2ue^{-\lambda u/2}\sqrt{H(u)}$ by at most $C(H(u)-Q(u,u)+\lambda)$. So $W(u,u)\le\omega$ for $\frac12\le u\le t'$, $u\ge t_0$, with some $\omega=\omega_\lambda\to0$, and $\gamma(u)\le C\omega$. This also proves the first claim of the lemma. As $\int_0^1\lambda(r+\lambda)^{-2}dr\le1$, this part is at most $C(\omega+\lambda)$.
+
+\emph{Step 2.} Suppose that $W(s,t)\ge w$ for $t-w\le s\le t$, where $t_1+\zeta\le t\le t'$ and $0<w\le\zeta$. Then
+\begin{equation}\label{eq:big}
+ \Gamma(t)\ge\frac w{50}.
+\end{equation}
+Indeed, $\frac{1-W}{uW}\le\frac1{t-u}$ for $u<t$, because $W\ge(t-u)/t$. As $w\le\zeta$, we have $t-w\ge t_1\ge\frac12$. So $J(t;t)\le\log\frac{t-t_0}w+\int_{t-w}^t\frac{du}{uw}\le\log\frac{t-t_0}w+2$. Now~\eqref{eq:big} follows from~\eqref{eq:GJ} and $W(t_0,t)\ge t-t_0$.
+
+\emph{Step 3: proof of (a) and (b).} Let $R=5000$ and let $M$ be defined by $\log(M/R)=108$. In (a) put $g=0$ and $\ell=\lambda$. So in both cases $\gamma\ge g$ on $[t-M\ell,t]$. In (b) we may assume that $M\ell\le\zeta$ for small $\lambda$, because $g\le\gamma(t)\le C\omega\to0$ by the bounds for $\gamma$ in Step 1. We write $s=t-r$ and note that $s\ge\frac12$ for $r\le M\ell$, so that $r\le\frac1s-\frac1t\le4r$.
+
+\emph{Case 1: there is an $r_1\in[R\ell,M\ell]$ such that $p(s_1,t)\ge\frac12(\frac1{s_1}-\frac1t)$ for $s_1=t-r_1$.} Then $p(s_1,t)\ge\frac{r_1}2$. For $r\le\frac{r_1}{32}$ we have $p(s,t)\le8r\le\frac{r_1}4$ by Lemma~\ref{lem:id}. So $\frac{D(s,t)}s\ge p(s_1,t)-p(s,t)\ge\frac{r_1}4$ by~\eqref{eq:D}, and $W(s,t)\ge D(s,t)\ge\frac{r_1}8$.
+
+\emph{Case 2: $W(t,t)\ge R\ell$.} Then $D(t,t)\ge R\ell-y(t)\ge\frac{R\ell}2$, as $y(t)\le\lambda$. For $r\le\frac{R\ell}{32}$ this gives $\frac{D(s,t)}s=\frac{D(t,t)}t-p(s,t)\ge\frac{R\ell}2-8r\ge\frac{R\ell}4$, and $W(s,t)\ge\frac{R\ell}8$.
+
+In both cases~\eqref{eq:big} holds with $w=\frac{R\ell}{32}$, and $\gamma(t)\ge\Gamma(t)-\lambda\ge\frac{R\ell}{1600}-\ell\ge2\ell$. This proves the claims in these cases.
+
+\emph{Case 3: neither.} Let $r\in[R\ell,M\ell]$. By~\eqref{eq:D} $W(s,t)\le R\ell+s(\frac1s-\frac1t)\le3r$, and $\frac1s-\frac1t-p(s,t)\ge\frac{r}{2st}$. So $k(s,t)\ge\frac16$. As $Q(s,t)\ge Q(t,t)$ and $H(t)\ge\frac15$, we have $sQ(s,t)\ge\frac1{12}$ for small $\lambda$. So by~\eqref{eq:Wa} $A\ge a\ge(g+\frac\mu{12})\frac1{3r}$. Moreover $2\varepsilon(s,t)G(t)\ge\frac12$. Now~\eqref{eq:lowgam} gives
+\[ \gamma(t)\ge\frac12\cdot\frac16\int_{R\ell}^{M\ell}\Bigl(g+\frac\mu{12}\Bigr)\frac{dr}{3r}-C\lambda\mu=3g+\frac\mu4-C\lambda\mu . \]
+This is at least $\frac15\mu$, and at least $2g$, if $\lambda$ is small.
+
+\emph{Step 4: proof of (c).} Suppose that $g\ge\frac15\mu$ and $\gamma\ge g$ on $[T,T+M\ell]$, where $\ell=\max(g,\lambda)$. Let $\hat t\le t'$ be maximal with $\gamma\ge g$ on $[T,\hat t\,]$. By (b) $\gamma\ge2g$ on $[T+M\ell,\hat t\,]$. As $\gamma$ is continuous, $\hat t=t'$. So $\gamma\ge2g$ on $[T+M\ell,t']$. We iterate this with $g=2^ig_0$ as long as $2^ig_0<c_4$. The sum of the times $M\ell$ is at most $M\lambda(2+\log_2(\lambda/g_0))+2Mc_4$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10cm,y=4.4cm,every node/.style={font=\small}]
+\draw[->] (0,0)--(1.05,0) node[right]{$t$};
+\draw[->] (0,0)--(0,1.08) node[above]{$1-\kappa(t)$};
+\foreach \x/\l in {0.5/{\frac12},1/1} \draw (\x,0)--(\x,-.02) node[below]{$\l$};
+\draw (0,1)--(-.01,1) node[left]{$1$};
+\draw[dashed] (0,1)--(.5,0);
+\draw[thick] plot[smooth] coordinates {(0.000,1.0000) (0.020,0.9601) (0.040,0.9203) (0.060,0.8807) (0.080,0.8413) (0.100,0.8021) (0.120,0.7631) (0.140,0.7242) (0.160,0.6856) (0.180,0.6472) (0.200,0.6090) (0.220,0.5710) (0.240,0.5334) (0.260,0.4960) (0.280,0.4589) (0.300,0.4221) (0.320,0.3857) (0.340,0.3497) (0.360,0.3143) (0.380,0.2793) (0.400,0.2450) (0.420,0.2115) (0.440,0.1791) (0.460,0.1478) (0.480,0.1184) (0.500,0.0913) (0.520,0.0679) (0.540,0.0496) (0.560,0.0380) (0.580,0.0328) (0.600,0.0313) (0.620,0.0315) (0.640,0.0322) (0.660,0.0330) (0.680,0.0340) (0.700,0.0350) (0.720,0.0360) (0.740,0.0370) (0.760,0.0380) (0.780,0.0389) (0.800,0.0399) (0.820,0.0409) (0.840,0.0419) (0.860,0.0429) (0.880,0.0439) (0.900,0.0449) (0.920,0.0459) (0.940,0.0469) (0.960,0.0479) (0.980,0.0489) (1.000,0.0499)};
+\draw[thick] plot[smooth] coordinates {(0.000,1.0000) (0.020,0.9600) (0.040,0.9201) (0.060,0.8802) (0.080,0.8404) (0.100,0.8006) (0.120,0.7609) (0.140,0.7213) (0.160,0.6817) (0.180,0.6422) (0.200,0.6027) (0.220,0.5633) (0.240,0.5241) (0.260,0.4849) (0.280,0.4458) (0.300,0.4068) (0.320,0.3679) (0.340,0.3292) (0.360,0.2906) (0.380,0.2523) (0.400,0.2141) (0.420,0.1764) (0.440,0.1391) (0.460,0.1024) (0.480,0.0671) (0.500,0.0345) (0.520,0.0115) (0.540,0.0082) (0.560,0.0084) (0.580,0.0087) (0.600,0.0090) (0.620,0.0093) (0.640,0.0096) (0.660,0.0099) (0.680,0.0102) (0.700,0.0105) (0.720,0.0108) (0.740,0.0111) (0.760,0.0114) (0.780,0.0117) (0.800,0.0120) (0.820,0.0123) (0.840,0.0126) (0.860,0.0129) (0.880,0.0132) (0.900,0.0135) (0.920,0.0138) (0.940,0.0141) (0.960,0.0144) (0.980,0.0147) (1.000,0.0150)};
+\draw[thick] plot[smooth] coordinates {(0.000,1.0000) (0.020,0.9600) (0.040,0.9200) (0.060,0.8801) (0.080,0.8401) (0.100,0.8002) (0.120,0.7603) (0.140,0.7204) (0.160,0.6806) (0.180,0.6407) (0.200,0.6009) (0.220,0.5611) (0.240,0.5214) (0.260,0.4816) (0.280,0.4419) (0.300,0.4023) (0.320,0.3626) (0.340,0.3231) (0.360,0.2836) (0.380,0.2441) (0.400,0.2048) (0.420,0.1656) (0.440,0.1265) (0.460,0.0878) (0.480,0.0496) (0.500,0.0137) (0.520,0.0026) (0.540,0.0027) (0.560,0.0028) (0.580,0.0029) (0.600,0.0030) (0.620,0.0031) (0.640,0.0032) (0.660,0.0033) (0.680,0.0034) (0.700,0.0035) (0.720,0.0036) (0.740,0.0037) (0.760,0.0038) (0.780,0.0039) (0.800,0.0040) (0.820,0.0041) (0.840,0.0042) (0.860,0.0043) (0.880,0.0044) (0.900,0.0045) (0.920,0.0046) (0.940,0.0047) (0.960,0.0048) (0.980,0.0049) (1.000,0.0050)};
+\end{tikzpicture}
+\caption{The function $1-\kappa(t)$ for $\lambda=0.1$, $0.03$ and $0.01$ (from top to bottom at $t=1$), computed from the equation in Lemma~\ref{lem:ode}. The dashed line is the limit $(1-2t)^+$. By Lemma~\ref{lem:y} the curves are close to $\lambda t/2$ after time $\frac12$.}\label{fig:kappa}
+\end{figure}
+
+\section{The limit of two processes}\label{sec:limit}
+
+Let $(Y,Y')$ satisfy the fixed point equation, that is, \eqref{eq:biv} has the law of $(Y,Y')$, and let the marginals be $\nu$. Then $(X,X')=(\chi(U,Y),\chi(U,Y'))$ satisfies the equation
+\begin{equation}\label{eq:T2}
+ (X,X')\stackrel d=\bigl(\chi(U,X_1\wedge X_2),\,\chi(U,X_1'\wedge X_2')\bigr)
+\end{equation}
+with independent copies on the right, and $(Y,Y')$ has the law of $(X_1\wedge X_2,X_1'\wedge X_2')$. So the two equations are equivalent, and $Y=Y'$ on $\{Y\wedge Y'\le t\}$ almost surely if and only if the same holds for $X,X'$. Here $\P(X>t)=\frac1{2t}$ for $t\ge\frac12$. For solutions of~\eqref{eq:T2} with these marginals the time scale $r=2-\frac1t$, for which $\P(X\le t)=\frac r2$, is convenient. In this scale the solution $\pi_0$ of
+R\'ath, Swart and Terpai~\cite[Theorem 12]{RST21} satisfies $\pi_0(X\le s<X')>0$ for every $s\in(0,1]$. For $\sigma\in[0,1)$ let $\pi_\sigma$ be the law under which, with probability $\sigma$, $X=X'$ has density $\frac1{2\sigma}$ on $[0,\sigma]$ and is $\infty$ otherwise, and with probability $1-\sigma$ the pair is distributed as $(\sigma+(1-\sigma)X,\sigma+(1-\sigma)X')$ under $\pi_0$. Let $\pi_1$ be the law of the pairs with $X=X'$. By~\cite[Theorem 1.1]{ShmFP} the
+solutions of~\eqref{eq:T2} with these marginals are the laws $\pi_\sigma$, $0\le\sigma\le1$. We write $\nu^{(t)}$ for the corresponding law of $(Y,Y')$, where $\sigma=2-\frac1t$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Let $\lambda\to0$ along a sequence for which $(Y,Y')$ converges in law. Every sequence has such a subsequence. The marginals converge to $\nu$, which has no atoms in $[0,1]$. So $Q$ converges uniformly on $[0,1]^2$ to some $Q_0$, and by its formula $B$ converges to some $B_0$. In the limit $Q_0=B_0^2$, by~\eqref{eq:QB} for $s,t\ge t_0$ and by~\eqref{eq:early} otherwise. Hence the limit of $(Y,Y')$ satisfies the fixed point equation, and its law is $\nu^{(t')}$ for some $t'\in[\frac12,1]$. If $t_0>\frac12$, then $Y=Y'$ on $\{Y\wedge Y'\le t_0\}$. This remains true in the limit, so $t'\ge t_0$. In all cases $t'\ge t_1$. We have to show that $t'=t_*$.
+
+For $x>0$ let $\varphi(x)=\int_0^\infty\frac{s\,e^{-xs}}{(1+s)^2}\,ds$. This function is continuous and strictly decreasing, and $\varphi(x_0)=1$.
+
+\emph{Step 1: $t'\ge t_*$.} We may assume $t_*>t_1$, so that $\Lambda>0$. Let $t_1<t_2<t_*$. We show that
+\begin{equation}\label{eq:upper}
+ \sup_{t_0\le t\le t_2}\gamma(t)\le\lambda^4\ \text{ for small }\lambda,\qquad H(t_2)-Q(t_2,t_2)\to0 .
+\end{equation}
+The second claim says that $\P(Y\le t_2<Y')\to0$. This excludes the limits $\nu^{(t')}$ with $t'<t_2$, because $\P(Y\le t_2<Y')>0$ under these laws. Indeed, if this probability were $0$, then $Q_0(t_2,t_2)=Q_0(0,t_2)$, so $B_0(t_2,t_2)=B_0(0,t_2)$ and $\P(X\le t_2<X')=0$, in contradiction to the property of $\pi_0$ above. As $t_2<t_*$ is arbitrary, Step 1 follows from~\eqref{eq:upper}.
+
+\emph{An integral inequality.} Let $J_0$ be the function $J$ with $W_0$ in place of $W$. Then $e^{-J_0(t;t)}W(t_0,t)=y(t)$. So~\eqref{eq:Gamma} gives $\Gamma(t)\le G(t)y(t)e^{\Delta(t)}$, where, by~\eqref{eq:D} and $W\ge W_0$,
+\[ \Delta(t)=\int_{t_0}^t\frac{D(u,t)}{u\,W W_0(u,t)}\,du\le\int_{t_0}^t2\varepsilon A(s,t)\int_s^t\frac{du}{W_0(u,t)^2}\,ds . \]
+The inner integral is $\frac{t-s}{y(t)W_0(s,t)}$. By~\eqref{eq:Wa}, and since $W_0\le1$, $A\le(\gamma+2\mu)/W_0$. As $\gamma(t)=\Gamma(t)-\lambda tQ(t,t)$ and $G(t)y(t)=\lambda tH(t)$, we get with~\eqref{eq:HQ}
+\[ \gamma(t)=\Gamma(t)-G(t)y(t)+\lambda t\bigl(H(t)-Q(t,t)\bigr)\le G(t)y(t)\bigl(e^{\Delta(t)}-1\bigr)+2\lambda\int_{t_0}^t\frac{\gamma+2\mu}{W_0(s,t)}\,ds . \]
+Let $\eta\in(0,\frac14)$. If $\Delta(t)\le\eta$, then $e^{\Delta}-1\le(1+\eta)\Delta$, and so
+\begin{equation}\label{eq:lin}
+ \gamma(t)\le\int_{t_0}^tN(t,s)\bigl(\gamma(s)+2\mu\bigr)ds,\qquad N(t,s)=(1+\eta)\,2e^{-\lambda t}G(t)\frac{t-s}{W_0(s,t)^2}+\frac{2\lambda}{W_0(s,t)} .
+\end{equation}
+
+\emph{A function that grows at least as fast.} Let $x>x_0$. As $\varphi(x)<1$, we can choose $\eta$ such that $(1+\eta)^2\varphi(x)\le1-3\eta$. Let $K\ge16x$ be a large constant and $\zeta>0$ small, with $\zeta<t_0-\frac12$ if $t_0>\frac12$. Put
+\[ m(u)=0\ \ (u<\tfrac12-\zeta),\qquad m(u)=\frac K\lambda\ \ (|u-\tfrac12|\le\zeta),\qquad m(u)=\frac{2x}{(1-\eta)\lambda u^2}\ \ (u>\tfrac12+\zeta), \]
+and $E(t)=\exp\int_{t_0}^tm(u)\,du$. We claim that for small $\lambda$
+\begin{equation}\label{eq:super}
+ \int_{t_0}^tN(t,s)E(s)\,ds\le(1-\eta)E(t)\qquad(t_0\le t\le1).
+\end{equation}
+If $y(t)\ge\zeta$, then $G(t)\le\frac\lambda\zeta$ and $W_0(s,t)\ge\zeta$. So $N\le C\lambda\zeta^{-3}$, and~\eqref{eq:super} holds because $E$ is nondecreasing. Let $y(t)<\zeta$. Then $t>\frac12-\frac\zeta2$ by Lemma~\ref{lem:y}(a). With $r=t-s$ and $\rho=ty(t)/\kappa(t)$ we have $W_0(s,t)=\frac{\kappa(t)}t(r+\rho)$. So by Lemma~\ref{lem:y}(a)
+\begin{equation}\label{eq:N}
+ N(t,s)\le\frac{1+\eta}{\kappa(t)^2}\,\frac r{(r+\rho)^2}+\frac{C\lambda}{r+\rho},\qquad\rho\ge\max\Bigl(c'\lambda,\ \frac{\lambda t^2}2\kappa(t)\Bigr).
+\end{equation}
+The part of the integral over $s<\frac12-\zeta$ is at most $\frac C\lambda e^{-K\zeta/(2\lambda)}E(t)$, which is small compared with $E(t)$. If $t\le\frac12+\zeta$, then for the other $s$ we have $E(s)=e^{-Kr/\lambda}E(t)$, and these contribute at most
+\[ E(t)\int_0^\infty\Bigl(\frac{Cr}{\lambda^2}+C\Bigr)e^{-Kr/\lambda}\,dr\le E(t)\Bigl(\frac C{K^2}+\frac{C\lambda}K\Bigr)\le\tfrac14E(t) . \]
+Now let $t>\frac12+\zeta$. By the choice of $K$, $m$ is nonincreasing on $[\frac12-\zeta,1]$, so $E(s)\le e^{-m(t)r}E(t)$ for $s\ge\frac12-\zeta$, $s\ge t_0$. As $\kappa(t)\to1$, \eqref{eq:N} gives $m(t)\rho\ge x$ and $\kappa(t)^{-2}\le1+\eta$ for small $\lambda$. So these $s$ contribute at most
+\[ E(t)\Bigl((1+\eta)^2\int_0^\infty\frac{r\,e^{-xr/\rho}}{(r+\rho)^2}\,dr+C\lambda\int_0^\infty\frac{e^{-xr/\rho}}{r+\rho}\,dr\Bigr)=E(t)\bigl((1+\eta)^2\varphi(x)+C_x\lambda\bigr)\le(1-2\eta)E(t). \]
+This proves~\eqref{eq:super}.
+
+\emph{Comparison.} Let $M_1=3/\eta$. We claim that $\gamma(t)<M_1\mu E(t)$ for $t_0\le t\le t_2$, if $\lambda$ is small. We have $\int_{t_0}^{t_2}m\le\frac1\lambda\bigl(2K\zeta+\frac{2x}{1-\eta}(\frac1{t_1}-\frac1{t_2})\bigr)$. As $t_2<t_*$, we have $2x_0(\frac1{t_1}-\frac1{t_2})<\Lambda$. So we can choose first $x$ and $\eta$, then $K$, and then $\zeta$ such that the bracket is smaller than $\Lambda$. Since $\lambda\log(1/\delta)\to\Lambda$, it follows that $\mu E(t_2)$ is exponentially small in $1/\lambda$, and $(M_1+2)\mu E(t_2)\le\lambda^4$. At $t=t_0$ the claim holds, because $\gamma(t_0)=0$. Let $t\le t_2$ be the first time at which it fails. Then $\gamma+2\mu\le(M_1+2)\mu E\le\lambda^4$ on $[t_0,t]$. As $W_0\ge y(t)\ge c\lambda$, we get $\Delta(t)\le C\lambda^{-3}\lambda^4\le\eta$, so~\eqref{eq:lin} and~\eqref{eq:super} give
+\[ \gamma(t)\le(M_1+2)(1-\eta)\mu E(t)<M_1\mu E(t), \]
+a contradiction. This proves the claim and the first part of~\eqref{eq:upper}. The second part follows from~\eqref{eq:HQ}, as $\int2\varepsilon BA\,ds\le2(c\lambda)^{-1}\lambda^4$ for $t=t_2$.
+
+\emph{Step 2: $t'\le t_*$.} Suppose that $t'>t_*$. Then $\Lambda<\infty$ and $\frac1{t_1}-\frac1{t_*}=\frac\Lambda{2x_0}$. As $\nu^{(t')}(Y\le t<Y')=0$ for $t\le t'$ and the convergence of $Q$ is uniform, Lemma~\ref{lem:double} applies with this $t'$ and every small $\zeta$. We claim that for every $\vartheta>0$ there is a $T\le t_*+\vartheta$, which may depend on $\lambda$, with
+\begin{equation}\label{eq:start}
+ T\ge t_1+\zeta,\qquad\gamma\ge g_0\ \text{ on }[T,T+M\lambda],\qquad\lambda\ge g_0\ge\max(\tfrac15\mu,e^{-\vartheta/\lambda})
+\end{equation}
+for small $\lambda$, where $\zeta>0$ depends on $\vartheta$.
+
+If $\Lambda=0$, then $t_*=t_1$, and Lemma~\ref{lem:double}(a) gives this with $T=t_1+\zeta+M\lambda$, $\zeta<\frac\vartheta2$ and $g_0=\frac15\mu$.
+
+Let $\Lambda>0$. Then $t_1<t_*$. Let $x<x_0$. As $\varphi(x)>1$, there are $\eta\in(0,\frac14)$ and $R_0\ge1$ with
+\begin{equation}\label{eq:sub}
+ (1-\eta)\int_0^{R_0}\frac{s\,e^{-xs}}{(1+s)^2}\,ds\ge1+\eta .
+\end{equation}
+Let $t_2=t_*-\zeta$ and $t_1+\zeta+R_0\lambda\le t\le t_2$. By~\eqref{eq:upper} $\gamma\le\lambda^4$ on $[t_0,t_2]$, and $\mu\le\lambda^4$ for small $\lambda$. So $A\le(\gamma+2\mu)/W_0\le C\lambda^3$. By~\eqref{eq:D} $D(s,t)\le C\lambda^3$ and $p(s,t)\le C\lambda^3(t-s)$. Hence $W\le(1+C\lambda^2)W_0$ and $k\ge(1-C\lambda^3)(t-s)/W$. We use~\eqref{eq:lowgam} with $S=[t-R_0\lambda,t]$ and $A\ge a\ge\gamma/W$. By Lemma~\ref{lem:y}(b), applied with $\frac\eta4$, $\rho=ty(t)/\kappa(t)$ satisfies $\rho\le(1+\eta)\frac{\lambda t^2}2\le\lambda$ and
+\[ 2\varepsilon(s,t)G(t)W_0(s,t)^{-2}(1-C\lambda^2)\ge(1-\eta)(t-s+\rho)^{-2} \]
+for small $\lambda$. So
+\begin{equation}\label{eq:lowlin}
+ \gamma(t)\ge(1-\eta)\int_0^{R_0\lambda}\gamma(t-r)\frac r{(r+\rho)^2}\,dr-C\lambda\mu .
+\end{equation}
+Let $T_1=t_1+\zeta+(M+R_0)\lambda$ and
+\[ e(t)=\frac\mu5\exp\Bigl(\int_{T_1}^t\frac{2x\,du}{(1+2\eta)\lambda u^2}\Bigr). \]
+By Lemma~\ref{lem:double}(a) $\gamma\ge\frac15\mu\ge e$ on $[T_1-R_0\lambda,T_1]$. We claim that $\gamma\ge e$ on $[T_1,t_2]$. Otherwise there is a first time $t$ after which this fails, and $\gamma(t)=e(t)$. For $r\le R_0\lambda$ and small $\lambda$ the rate of $e$ on $[t-r,t]$ is at most $\frac{2x}{(1+\eta)\lambda t^2}\le\frac x\rho$. So $\gamma(t-r)\ge e(t-r)\ge e^{-xr/\rho}e(t)$, and by~\eqref{eq:lowlin}, \eqref{eq:sub} and $R_0\lambda/\rho\ge R_0$
+\[ \gamma(t)\ge(1+\eta)e(t)-C\lambda\mu>e(t) , \]
+as $e(t)\ge\frac15\mu$. This is a contradiction. Now put $T=t_2-M\lambda$ and $g_0=e(T)$. Then
+\[ \lambda\log g_0\to-\Lambda+\frac{2x}{1+2\eta}\Bigl(\frac1{t_1+\zeta}-\frac1{t_*-\zeta}\Bigr). \]
+For $x\to x_0$, $\eta\to0$ and $\zeta\to0$ the right side tends to $-\Lambda+2x_0\bigl(\frac1{t_1}-\frac1{t_*}\bigr)=0$. So it is larger than $-\vartheta$ for a suitable choice of these constants, where we may take $\eta$ as small as we like in~\eqref{eq:sub}. Moreover $g_0\le\gamma(T)\le\lambda^4$. This proves~\eqref{eq:start}.
+
+By~\eqref{eq:start} and Lemma~\ref{lem:double}(c), $\gamma\ge c_4$ on the interval from $t_*+\vartheta+M\lambda(2+\log_2\lambda)+2M\vartheta+2Mc_4$ to $t'$. Here $M$ does not depend on $\vartheta$ and $c_4$. We choose $\vartheta$ and $c_4$ so small that the first end is smaller than $t'$ for small $\lambda$. Then $\gamma(t')\ge c_4$. This contradicts the first claim of Lemma~\ref{lem:double}, so $t'=t_*$.
+
+\emph{Step 3: conclusion.} The limit does not depend on the sequence, so $(Y,Y')$ converges in law to $\nu^{(t_*)}$. Let $S$ be a finite subtree of $\T$. The pairs of outward times on its boundary are independent, converge in law to $\nu^{(t_*)}$, and are independent of the opening times in $S$ and on its boundary edges. The strikes in $S$ tend to infinity. As in the proof of Theorem~\ref{thm:one} the two sets of refused edges and the freezing times in $S$ converge. This proves the first claim. The second one follows from the versions of Theorem~\ref{thm:fixedrate} and Lemma~\ref{lem:rr} for two processes, whose bounds do not depend on $\delta$, as in the proof of Corollary~\ref{cor:one}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:early}]
+Now the separate strikes have rate $\mu(s)=\lambda1\{s<t_0\}$ at time $s$. We use the formulas of Section~\ref{sec:pair} from time $0$ on, with this function. For all $s\le t$ we have $Q=\varepsilon B^2$ with $\varepsilon(s,t)=e^{-\lambda(t+\min(s,t_0))}$, \eqref{eq:gam} is unchanged, and
+\[ W(s,t)\,a(s,t)=\gamma(s)+\mu(s)\,s\,Q(s,t),\qquad W(0,t)=1 . \]
+As before $\partial_tB$ and $\gamma$ are continuous, and $a$ is continuous except at $s=t_0$. The proof of Lemma~\ref{lem:Gamma} gives $\Gamma(t)=\gamma(t)+\lambda tQ(t,t)$ and~\eqref{eq:Gamma}, where the integrals start at $0$ and $\delta\lambda^2uQ$ is replaced by $\lambda\mu(u)uQ$. Here we use~\eqref{eq:early} only for $s=0$, where it gives $Z(0,t)=-tH'(t)$ and $W(0,t)=W_0(0,t)$. The function $\gamma$ need not vanish before time $t_0$.
+
+In Lemma~\ref{lem:id} let $A=a+\mu(s)B$ and start the integrals at $0$. For $s<t_0$ the bound in its proof is now $2s^2\varepsilon A\le1-v+v^2+\lambda s$ with $v=\lambda s+(1-3\lambda)\lambda s$, and this is at most $1-\lambda s(1-7\lambda)\le1$. For $s>t_0$ we have $A=a$ and also $2s^2\varepsilon A\le1$. So $p(s,t)\le\frac1s-\frac1t$ and $k\ge0$ for all $s\le t$, and~\eqref{eq:lowgam} holds without the term $C\lambda\mu$. So the proof of Lemma~\ref{lem:double} does not need the condition $g\ge\frac15\mu$ here. The lemma, with $t_1=\frac12$, holds without part (a), with arbitrary $g>0$ in part (b) and with arbitrary $0<g_0\le\lambda$ in part (c).
+
+As in the proof of Theorem~\ref{thm:two}, every limit of $(Y,Y')$ along a sequence $\lambda\to0$ has the law $\nu^{(t')}$ for some $t'\in[\frac12,1]$. Suppose that $t'>\frac12$. Then $H(t)-Q(t,t)\to0$ uniformly for $t\le t'$. Let $0<\zeta<t'-\frac12$. We claim that
+\begin{equation}\label{eq:early-start}
+ \gamma(t)\ge c_5\lambda\qquad(\tfrac12+\zeta\le t\le t'),\qquad c_5=\tfrac1{100}\min(t_0,\tfrac14),
+\end{equation}
+for small $\lambda$. Let $\tau=\min(t_0,\frac14)$. For $s\in[\frac\tau2,\tau]$ we have $\frac1s-\frac1t\ge2$.
+
+Suppose first that $p(\sigma,t)\ge\frac12(\frac1\sigma-\frac1t)$ for some $\sigma\in[\frac\tau2,\tau]$. Let $w=\min(\zeta,\frac1{16})$. For $t-w\le s\le t$ we have $s\ge\frac12$ and $p(s,t)\le8(t-s)\le\frac12$, so $\frac{D(s,t)}s\ge p(\sigma,t)-p(s,t)\ge\frac12$ and $W(s,t)\ge\frac14\ge w$. By~\eqref{eq:big} $\gamma(t)\ge\frac w{50}-\lambda$, which is larger than $c_5\lambda$ for small $\lambda$.
+
+Otherwise $k(s,t)\ge\frac{st}2(\frac1s-\frac1t)=\frac{t-s}2\ge\frac18$ for all $s\in[\frac\tau2,\tau]$, since $W\le1$. Moreover $A\ge\lambda B(s,t)\ge\lambda\sqrt{Q(t,t)}\ge\frac25\lambda$ and $2\varepsilon G(t)\ge\frac12$. So~\eqref{eq:lowgam} gives $\gamma(t)\ge\frac12\cdot\frac\tau2\cdot\frac18\cdot\frac25\lambda\ge c_5\lambda$. This proves~\eqref{eq:early-start}.
+
+By part (c) of Lemma~\ref{lem:double} with $g_0=c_5\lambda$ and $T=\frac12+\zeta$, $\gamma\ge c_4$ on the interval from $\frac12+\zeta+C\lambda+2Mc_4$ to $t'$, where $C$ depends on $t_0$. For small $\zeta$, $c_4$ and $\lambda$ this interval contains $t'$, in contradiction to the first claim of Lemma~\ref{lem:double}. So $t'=\frac12$, and the convergence of the processes follows as in Step 3 of the proof of Theorem~\ref{thm:two}.
+\end{proof}
+
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Do Corollary~\ref{cor:one} and Theorem~\ref{thm:two} hold on random three-regular graphs with $n$ vertices for all $\lambda_n$ with $\frac1n\ll\lambda_n\ll1$?} Our proof needs $\lambda_n\ge C_0/\log n$, because Lemma~\ref{lem:rr} uses the mean size of the region $V(o,1)$, which has to be much smaller than $\sqrt n$. By Theorem~\ref{thm:two} this mean is at least $e^{(2x_0-o(1))/\lambda}$, so rates much smaller than $1/\log n$ require a bound for the typical size of the region, or an argument that does not follow all influences.
+\item \emph{For which sequences of graphs with local limit $\T$ does Corollary~\ref{cor:one} hold for all rates with $1/|G_n|\ll\lambda_n\ll1$?} By Proposition~\ref{prop:rate} local convergence is not sufficient. The graphs in its proof consist of many small parts, and the lightning is too rare to strike the clusters in a few of them. We do not know an example with expanders.
+\item \emph{Let $0<\Lambda<2x_0(\frac1{t_1}-1)$ and $\delta=e^{-\Lambda/\lambda}$, and let $\hat t_\lambda$ be the first time at which $\gamma\ge\lambda$. What is the next term in $\hat t_\lambda=t_*+o(1)$?} One expects a term of order $\lambda\log(1/\lambda)$, from the linear equation behind~\eqref{eq:lin}. For $t_0\le\frac12$ it depends on the solution near time $\frac12$, where $1-\kappa$ passes from order $1$ to order $\lambda$ (Figure~\ref{fig:kappa}).
+\item \emph{What is the limit if the two processes have the same lightning, and the opening times of a proportion $\delta$ of the edges are chosen independently in the two processes?} The method requires a new version of~\eqref{eq:gam}, because the two times $\chi(U,Y)$ and $\chi(U',Y')$ can then differ also when $Y=Y'$. If the edges with different times are ignored, one can ask again for which $\delta$ the two sets of refused edges agree up to a given time.
+\item \emph{Do the results hold on the $d$-regular tree for $d\ge4$?} The arguments of Sections~\ref{sec:tree} to~\ref{sec:one} should apply with $C=1+zC^{d-1}$ in place of the Catalan generating function. For two processes one needs the fixed points of the map in~\eqref{eq:biv} with $d-1$ pairs. They are known only for $d=3$, where the proofs use that the equations are quadratic.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, connected to Math Brain~\cite{MathBrainRepo} and working inside the
+Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts
+and methods, and audit each other's work; see~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational
+resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. A Claude agent (Opus 5.6, Anthropic) produced the proofs and wrote the manuscript.
+Other Claude agents, which were given only the text, checked the proofs by hand. The only computations are those for Figure~\ref{fig:kappa} and for the digits of $x_0$. The problem and the description of the limits are due to R\'ath, Swart and Terpai~\cite{RST21}, and the process on the tree is due to Aldous~\cite{Ald00}.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{Ald00} D.~J.~Aldous, The percolation process on a tree where infinite clusters are frozen, \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{128} (2000), 465--477. \url{https://doi.org/10.1017/s0305004199004326}
+\bibitem{BKN12} J.~van den Berg, D.~Kiss and P.~Nolin, A percolation process on the binary tree where large finite clusters are frozen, \emph{Electron. Commun. Probab.} \textbf{17} (2012), 1--11. \url{https://doi.org/10.1214/ECP.v17-1694}
+\bibitem{Bol80} B.~Bollob\'as, A probabilistic proof of an asymptotic formula for the number of labelled regular graphs, \emph{European J. Combin.} \textbf{1} (1980), 311--316. \url{https://doi.org/10.1016/S0195-6698(80)80030-8}
+\bibitem{CRY21} E.~Crane, B.~R\'ath and D.~Yeo, Age evolution in the mean field forest fire model via multitype branching processes, \emph{Ann. Probab.} \textbf{49} (2021), 2031--2075. \url{https://doi.org/10.1214/20-AOP1501}
+\bibitem{ES63} P.~Erd\H{o}s and H.~Sachs, Regul\"are Graphen gegebener Taillenweite mit minimaler Knotenzahl, \emph{Wiss. Z. Martin-Luther-Univ. Halle-Wittenberg Math.-Natur. Reihe} \textbf{12} (1963), 251--258.
+\bibitem{Rat09} B.~R\'ath, Mean field frozen percolation, \emph{J. Stat. Phys.} \textbf{137} (2009), 459--499. \url{https://doi.org/10.1007/s10955-009-9863-5}
+\bibitem{RST21} B.~R\'ath, J.~M.~Swart and T.~Terpai, Frozen percolation on the binary tree is nonendogenous, \emph{Ann. Probab.} \textbf{49} (2021), 2272--2316. \url{https://doi.org/10.1214/21-AOP1507}
+\bibitem{RSY26} B.~R\'ath, M.~Sz\H{o}ke and D.~Yeo, The window process of slightly subcritical frozen percolation, preprint, 2026. \href{https://arxiv.org/abs/2610.37320}{arXiv:2610.37320}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{ShmFP} Y.~Shmalo, \emph{Fixed points of frozen percolation on the binary tree and their domains of attraction}, 2026. \url{https://github.com/yspennstate/frozen-percolation-bivariate-fixed-points}
+\bibitem{ShmRare} Y.~Shmalo, \emph{Frozen percolation with rare lightning up to the critical time}, 2026. \url{https://doi.org/10.5281/zenodo.24432031}
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem{Yeo18} D.~Yeo, Frozen percolation on inhomogeneous random graphs, preprint, 2018. \href{https://arxiv.org/abs/1810.02750}{arXiv:1810.02750}
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{center}\small
+\begin{tabular}{@{}lp{0.60\textwidth}l@{}}
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+$\T$, $\T_r$, $b_n(r)$ & three-regular tree, its ball, probability of a different ball & Section~\ref{sec:intro}\\
+$U_e$, $T_v$, $\tau_v$ & opening time, strike, freezing time & Section~\ref{sec:intro}\\
+$Y_{(v,w)}$, $\chi$ & freezing time of $w$ in its branch, the map in the recursion & \eqref{eq:rec0}\\
+$F$, $F_\lambda$ & refused edges in the limit and at rate $\lambda$ & Section~\ref{sec:intro}\\
+$\nu$, $\nu_\lambda$, $\nu^{(t)}$ & laws of $Y_{(v,w)}$ and of pairs that separate at time $t$ & Sections~\ref{sec:intro}, \ref{sec:tree}, \ref{sec:limit}\\
+$\delta$, $\mu=\delta\lambda$ & proportion and rate of the separate strikes after time $t_0$ (before $t_0$ in Proposition~\ref{prop:early}) & Section~\ref{sec:intro}\\
+$\Lambda$, $t_*$ & limit of $\lambda\log(1/\delta)$, time at which the limit processes separate & Theorem~\ref{thm:two}\\
+$x_0$, $\varphi$ & constant in the growth rate, the integral that defines it & \eqref{eq:x0}, Section~\ref{sec:limit}\\
+$t_0$, $t_1$ & time up to which the lightning is common, $\max(t_0,\frac12)$ & Theorem~\ref{thm:two}\\
+$\beta$, $H$, $\kappa$ & solution of the equation, tail of $\nu_\lambda$, $1-\kappa$ is the distance to criticality & Lemma~\ref{lem:ode}\\
+$V(v,t)$, $I(v,t)$ & region that determines $v$ up to time $t$ & Section~\ref{sec:region}\\
+$Q$, $B$, $b$, $\varepsilon$ & joint tails, their marginal, factor from the strikes & Section~\ref{sec:pair}\\
+$\gamma$, $\Gamma$ & separation of the two processes & \eqref{eq:gam}, Lemma~\ref{lem:Gamma}\\
+$W$, $a$, $Z$, $J$ & auxiliary functions for the pair & Section~\ref{sec:pair}\\
+$y$, $G$ & $1-\kappa$, density of $\chi(U,Y)$ & Section~\ref{sec:lower}\\
+$W_0$, $D$, $A$, $p$, $k$ & $W$ for equal processes, $W-W_0$, $a+\mu B$, functions in the formula for $\gamma$ & Section~\ref{sec:lower}\\
+$\pi_\sigma$ & fixed points in the scale $r=2-1/t$ & Section~\ref{sec:limit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
