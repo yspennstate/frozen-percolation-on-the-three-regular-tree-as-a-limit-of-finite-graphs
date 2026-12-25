@@ -1,5 +1,7 @@
 # Frozen percolation on the three-regular tree as a limit of finite graphs
 
+Zenodo: [doi:10.5281/zenodo.25566140](https://doi.org/10.5281/zenodo.25566140) (all versions).
+
 Yitzchak Shmalo
 
 In frozen percolation on the three-regular tree, constructed by D. Aldous, edges open at random times and a cluster stops growing when it becomes infinite. B. Ráth, J. Swart and T. Terpai ([Frozen percolation on the binary tree is nonendogenous](https://arxiv.org/abs/1910.09213), Problem 2) asked for finite graphs on which the model with clusters frozen by rare lightning converges locally to this process.
