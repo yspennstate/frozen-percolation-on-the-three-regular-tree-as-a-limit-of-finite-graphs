@@ -1,5 +1,7 @@
 # Frozen percolation on the three-regular tree as a limit of finite graphs
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.25566140](https://doi.org/10.5281/zenodo.25566140) (all versions).
 
 Yitzchak Shmalo
